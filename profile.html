@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Мой профиль — Онлайн-школа</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-[#f2f2f5]">
+<div class="mx-auto max-w-[1120px] px-4 pt-6 pb-28 sm:px-6 lg:pb-6">
+<!-- ШАПКА (паттерн из dashboard.html: серый контейнер навигации + кольцо, иконки у пунктов; активного пункта нет — профиль вне основного меню) -->
+<header class="flex items-center justify-between">
+<a href="dashboard.html" class="text-2xl font-bold tracking-tight text-neutral-900">OKTIQ</a>
+<nav class="hidden items-center gap-1 rounded-full bg-neutral-100 p-1.5 text-sm ring-1 ring-black/5 lg:flex">
+<a href="dashboard.html" class="flex items-center gap-2 rounded-full px-4 py-2 text-neutral-600 hover:bg-white/70">
+<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5"/><path d="M6 9.5V20h12V9.5"/></svg>
+Главная
+</a>
+<a href="schedule.html" class="flex items-center gap-2 rounded-full px-4 py-2 text-neutral-600 hover:bg-white/70">
+<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>
+Расписание
+</a>
+<a href="tutors.html" class="flex items-center gap-2 rounded-full px-4 py-2 text-neutral-600 hover:bg-white/70">
+<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><path d="M16 6a3 3 0 0 1 0 6M21 19a5 5 0 0 0-4-4.9"/></svg>
+Репетиторы
+</a>
+<a href="homework.html" class="flex items-center gap-2 rounded-full px-4 py-2 text-neutral-600 hover:bg-white/70">
+<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5h6a1 1 0 0 1 1 1V6a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-.5a1 1 0 0 1 1-1z"/><path d="M8 5.5H6.2A1.7 1.7 0 0 0 4.5 7.2v11.6A1.7 1.7 0 0 0 6.2 20.5h11.6a1.7 1.7 0 0 0 1.7-1.7V7.2a1.7 1.7 0 0 0-1.7-1.7H16"/><path d="m8.5 13 2 2 4-4"/></svg>
+Домашние задания
+</a>
+<a href="payment.html" class="flex items-center gap-2 rounded-full px-4 py-2 text-neutral-600 hover:bg-white/70">
+<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg>
+Оплата
+</a>
+</nav>
+<!-- Профиль + выпадающее меню -->
+<div class="relative flex items-center gap-3 rounded-full bg-white p-1.5 pl-3 shadow-sm">
+<button class="flex h-8 w-8 items-center justify-center text-neutral-500 hover:text-neutral-900">
+<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 7 2 7H4s2-2 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+</button>
+<button onclick="toggleMenu()" class="flex items-center gap-2">
+<div class="h-9 w-9 rounded-full bg-neutral-200"></div>
+<span class="pr-2 text-sm font-medium text-neutral-700">Данил &#9662;</span>
+</button>
+<!-- Выпадающее меню -->
+<div id="userMenu" class="absolute right-0 top-full z-50 mt-2 hidden w-64 rounded-2xl bg-white p-2 shadow-xl">
+<div class="border-b border-neutral-100 px-4 py-3">
+<p class="text-sm font-medium text-neutral-900">Данил Колбасенко</p>
+<p class="text-xs text-neutral-400">+7 (999) 123-45-67</p>
+</div>
+<a href="profile.html" class="mt-1 flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm text-neutral-900 hover:bg-neutral-100">
+<svg class="h-4 w-4 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+Мой профиль
+</a>
+<a href="payment.html" class="flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm text-neutral-900 hover:bg-neutral-100">
+<svg class="h-4 w-4 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg>
+Оплата и баланс
+</a>
+<a href="index.html" class="flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm text-red-500 hover:bg-red-50">
+<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+Выйти из аккаунта
+</a>
+</div>
+</div>
+</header>
+<h1 class="mt-8 text-4xl font-medium text-neutral-900">Мой профиль</h1>
+<div class="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
+<!-- ЛЕВО (2/3): карточка профиля + достижения -->
+<div class="flex flex-col gap-6 lg:col-span-2">
+<!-- Карточка профиля -->
+<div class="rounded-3xl bg-white p-6 shadow-sm">
+<div class="flex flex-col gap-6 sm:flex-row">
+<!-- Аватар: клик открывает выбор файла -->
+<button onclick="document.getElementById('avatarInput').click()" class="group relative h-40 w-40 shrink-0 overflow-hidden rounded-3xl bg-neutral-200">
+<img id="avatarImg" src="" alt="" class="hidden h-full w-full object-cover" />
+<span id="avatarPlaceholder" class="flex h-full w-full flex-col items-center justify-center gap-1 text-neutral-400">
+<svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L8 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+<span class="text-xs">Добавить фото</span>
+</span>
+<span class="absolute inset-0 hidden items-center justify-center bg-black/40 text-xs text-white group-hover:flex">Изменить фото</span>
+</button>
+<input id="avatarInput" type="file" accept="image/*" class="hidden" onchange="loadAvatar(event)" />
+<div class="flex-1">
+<div class="flex items-start justify-between">
+<h2 class="text-3xl font-medium text-neutral-900">Данил Колбасенко</h2>
+<span class="rounded-full border border-neutral-200 px-3 py-1 text-sm text-neutral-600">Ученик</span>
+</div>
+<p class="mt-2 flex items-center gap-2 text-neutral-500">
+<svg class="h-4 w-4 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.7 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.27a2 2 0 0 1 2.11-.45c.74.34 1.53.57 2.34.7A2 2 0 0 1 22 16.92z"/></svg>
++7 (999) 123-45-67
+<svg class="h-3.5 w-3.5 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+</p>
+<!-- Статистика -->
+<div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+<div class="rounded-2xl border border-neutral-200 p-4 text-center">
+<p class="text-3xl font-medium text-neutral-900">64</p>
+<p class="mt-1 text-xs text-neutral-400">Урока всего пройдено</p>
+</div>
+<div class="rounded-2xl border border-neutral-200 p-4 text-center">
+<p class="text-3xl font-medium text-neutral-900">3</p>
+<p class="mt-1 text-xs text-neutral-400">Месяца подготовки</p>
+</div>
+<div class="rounded-2xl border border-neutral-200 p-4 text-center">
+<p class="text-3xl font-medium text-neutral-900">0</p>
+<p class="mt-1 text-xs text-neutral-400">Пропущенных занятий</p>
+</div>
+<!-- Ударный режим — осьминог крупно, стеклянные плашки поверх -->
+<div class="relative aspect-square overflow-hidden rounded-2xl bg-neutral-900">
+<img src="fire.png" alt="" class="pointer-events-none absolute inset-0 h-full w-full object-cover" />
+<span class="absolute left-2 top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-base font-medium text-white backdrop-blur-md">12</span>
+<span class="absolute bottom-3 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] text-white backdrop-blur-md">Ударный режим</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Достижения -->
+<div class="rounded-3xl bg-white p-6 shadow-sm">
+<div class="flex items-center gap-2">
+<h2 class="text-xl font-medium text-neutral-900">Достижения</h2>
+<span class="rounded-full bg-neutral-100 px-3 py-1 text-xs text-neutral-600">2/3 получено</span>
+</div>
+<div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+<!-- Достижение 1 -->
+<div class="rounded-2xl border border-neutral-200 p-4">
+<div class="flex items-start gap-3">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-lime-100 text-lime-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91 0z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div>
+<div>
+<p class="font-medium text-neutral-900">Первый урок</p>
+<p class="text-xs text-neutral-400">Пройти первый урок</p>
+</div>
+</div>
+<div class="mt-4 flex items-center justify-center gap-2 rounded-full bg-green-50 py-2 text-xs font-medium text-green-600"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Получено</div>
+</div>
+<!-- Достижение 2 -->
+<div class="rounded-2xl border border-neutral-200 p-4">
+<div class="flex items-start gap-3">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-orange-100 text-orange-500"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div>
+<div>
+<p class="font-medium text-neutral-900">На огне!</p>
+<p class="text-xs text-neutral-400">Посещать 10 уроков подряд</p>
+</div>
+</div>
+<div class="mt-4 flex items-center justify-center gap-2 rounded-full bg-green-50 py-2 text-xs font-medium text-green-600"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Получено</div>
+</div>
+<!-- Достижение 3 (не получено) -->
+<div class="rounded-2xl border border-dashed border-neutral-300 p-4">
+<div class="flex items-start gap-3">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-neutral-100 text-neutral-300"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
+<div>
+<p class="font-medium text-neutral-400">Сотня!</p>
+<p class="text-xs text-neutral-400">Пройти 100 уроков</p>
+</div>
+</div>
+<div class="mt-4">
+<div class="flex items-center justify-between text-xs text-neutral-400"><span>Прогресс</span><span>64/100</span></div>
+<div class="mt-1 h-1.5 overflow-hidden rounded-full bg-neutral-200">
+<div class="h-full w-[64%] rounded-full bg-green-500"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ПРАВО (1/3) -->
+<div class="flex flex-col gap-6">
+<!-- Баланс (тёмная карточка) -->
+<div class="rounded-3xl bg-neutral-900 p-6 shadow-sm">
+<h2 class="text-lg font-medium text-white">Текущий баланс</h2>
+<p class="mt-3 text-3xl font-medium text-white">15 000 <span class="text-lime-400">&#8381;</span></p>
+<p class="mt-1 text-sm text-neutral-400">Хватит примерно на 5 уроков</p>
+<a href="payment.html" class="mt-5 block w-full rounded-full bg-neutral-700 py-3 text-center text-sm font-medium text-white hover:bg-neutral-600">Пополнить</a>
+</div>
+<!-- Ближайший урок -->
+<div class="rounded-3xl bg-white p-6 shadow-sm">
+<h2 class="text-lg font-medium text-neutral-900">Ближайший урок</h2>
+<div class="mt-4 flex items-center gap-3">
+<div class="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-neutral-100">
+<img id="nextLessonImg" src="" alt="" class="h-16 w-auto object-contain" />
+</div>
+<div>
+<p id="nextLessonSubject" class="font-medium text-neutral-900">Математика</p>
+<p id="nextLessonTeacher" class="text-xs text-neutral-400">Иванова М.А</p>
+<p class="mt-1 flex items-center gap-1.5 text-xs text-neutral-400"><svg class="h-3.5 w-3.5 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg> <span id="nextLessonWhen">Сегодня, 15:00</span></p>
+</div>
+</div>
+</div>
+<!-- Ссылки -->
+<div class="rounded-3xl bg-white p-2 shadow-sm">
+<button onclick="openDocs()" class="flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left hover:bg-neutral-100">
+<span class="flex items-center gap-3 text-sm text-neutral-900"><svg class="h-4 w-4 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Договор и документы</span>
+<span class="text-neutral-400">&#8250;</span>
+</button>
+<a href="index.html" class="flex items-center justify-between rounded-2xl px-4 py-3 hover:bg-red-50">
+<span class="flex items-center gap-3 text-sm text-red-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg> Выйти из аккаунта</span>
+<span class="text-neutral-400">&#8250;</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- ОКНО: ДОГОВОР И ДОКУМЕНТЫ -->
+<div id="docsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 p-4">
+<div class="w-full max-w-[480px] rounded-3xl bg-white p-6 shadow-xl">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-medium text-neutral-900">Договор и документы</h2>
+<button onclick="closeDocs()" class="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-100 text-neutral-500 hover:bg-neutral-200">&#10005;</button>
+</div>
+<div class="mt-5 flex flex-col gap-3">
+<a href="contract.pdf" target="_blank" class="flex items-center gap-3 rounded-2xl border border-neutral-200 p-3 hover:border-neutral-400">
+<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-neutral-500"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
+<div class="flex-1"><p class="text-sm font-medium text-neutral-900">Политика конфиденциальности</p><p class="text-xs text-neutral-400">от 15.09.2025 · PDF, 245 КБ</p></div>
+<span class="text-neutral-400">&#8250;</span>
+</a>
+<a href="contract.pdf" target="_blank" class="flex items-center gap-3 rounded-2xl border border-neutral-200 p-3 hover:border-neutral-400">
+<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-neutral-500"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
+<div class="flex-1"><p class="text-sm font-medium text-neutral-900">Согласие на обработку данных</p><p class="text-xs text-neutral-400">от 15.09.2025 · PDF, 245 КБ</p></div>
+<span class="text-neutral-400">&#8250;</span>
+</a>
+<a href="contract.pdf" target="_blank" class="flex items-center gap-3 rounded-2xl border border-neutral-200 p-3 hover:border-neutral-400">
+<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-neutral-500"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
+<div class="flex-1"><p class="text-sm font-medium text-neutral-900">Акт за октябрь 2024</p><p class="text-xs text-neutral-400">от 15.09.2025 · PDF, 245 КБ</p></div>
+<span class="text-neutral-400">&#8250;</span>
+</a>
+<a href="contract.pdf" target="_blank" class="flex items-center gap-3 rounded-2xl border border-neutral-200 p-3 hover:border-neutral-400">
+<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-neutral-500"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
+<div class="flex-1"><p class="text-sm font-medium text-neutral-900">Договор об оказании услуг</p><p class="text-xs text-neutral-400">от 15.09.2025 · PDF, 245 КБ</p></div>
+<span class="text-neutral-400">&#8250;</span>
+</a>
+</div>
+</div>
+</div>
+<script>
+// Ближайший урок: предмет → картинка осьминожки (та же логика, что на dashboard.html)
+const NEXT_LESSON = { subject: "Математика", teacher: "Иванова М.А", when: "Сегодня, 15:00" };
+function subjectImage(subject) {
+const s = (subject || "").toLowerCase();
+if (s.indexOf("матем") !== -1) return "math.png";   // Математика
+if (s.indexOf("информ") !== -1) return "info.png";  // Информатика
+return "math.png"; // запасной вариант, если предмет неизвестен
+      }
+      (function renderNextLesson() {
+const img = document.getElementById("nextLessonImg");
+        img.src = subjectImage(NEXT_LESSON.subject);
+        img.alt = NEXT_LESSON.subject;
+        document.getElementById("nextLessonSubject").textContent = NEXT_LESSON.subject;
+        document.getElementById("nextLessonTeacher").textContent = NEXT_LESSON.teacher;
+        document.getElementById("nextLessonWhen").textContent = NEXT_LESSON.when;
+      })();
+
+// Загрузка фото профиля (показывается в текущей сессии)
+function loadAvatar(event) {
+const file = event.target.files[0];
+if (!file) return;
+const reader = new FileReader();
+        reader.onload = function (e) {
+const img = document.getElementById("avatarImg");
+          img.src = e.target.result;
+          img.classList.remove("hidden");
+          document.getElementById("avatarPlaceholder").classList.add("hidden");
+        };
+        reader.readAsDataURL(file);
+      }
+// Выпадающее меню аватара
+const userMenu = document.getElementById("userMenu");
+function toggleMenu() { userMenu.classList.toggle("hidden"); }
+// Клик вне меню закрывает его
+      document.addEventListener("click", function (e) {
+const wrap = userMenu.parentElement;
+if (!wrap.contains(e.target)) userMenu.classList.add("hidden");
+      });
+// Окно документов
+const docsModal = document.getElementById("docsModal");
+function openDocs() { docsModal.classList.remove("hidden"); docsModal.classList.add("flex"); }
+function closeDocs() { docsModal.classList.add("hidden"); docsModal.classList.remove("flex"); }
+      docsModal.addEventListener("click", function (e) { if (e.target === docsModal) closeDocs(); });
+</script>
+    <!-- НИЖНЯЯ НАВИГАЦИЯ (мобильная, видна до lg) -->
+    <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white/95 backdrop-blur lg:hidden">
+      <div class="mx-auto flex max-w-[480px] items-stretch justify-around px-1 py-1.5">
+        <a href="dashboard.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-400">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5"/><path d="M6 9.5V20h12V9.5"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Главная</span>
+        </a>
+        <a href="schedule.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-400">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Расписание</span>
+        </a>
+        <a href="tutors.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-400">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><path d="M16 6a3 3 0 0 1 0 6M21 19a5 5 0 0 0-4-4.9"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Репетиторы</span>
+        </a>
+        <a href="homework.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-400">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5h6a1 1 0 0 1 1 1V6a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-.5a1 1 0 0 1 1-1z"/><path d="M8 5.5H6.2A1.7 1.7 0 0 0 4.5 7.2v11.6A1.7 1.7 0 0 0 6.2 20.5h11.6a1.7 1.7 0 0 0 1.7-1.7V7.2a1.7 1.7 0 0 0-1.7-1.7H16"/><path d="m8.5 13 2 2 4-4"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Задания</span>
+        </a>
+        <a href="payment.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-400">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Оплата</span>
+        </a>
+      </div>
+    </nav>
+  </body>
+</html>

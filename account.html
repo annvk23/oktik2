@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Личный кабинет — Онлайн-школа</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+<div class="flex min-h-screen flex-col overflow-visible lg:h-screen lg:flex-row lg:overflow-hidden">
+<!-- Левая часть — карточка с планом обучения -->
+<div class="flex w-full grow items-center justify-center bg-[#f2f2f5] p-4 sm:p-8 lg:w-1/2 lg:grow-0">
+<div class="w-full max-w-[560px] rounded-3xl bg-white px-6 py-10 shadow-sm sm:px-12 sm:py-14">
+<h1 class="text-3xl font-medium text-neutral-900">Добро пожаловать, Анна!</h1>
+<p class="mt-3 max-w-[420px] text-base leading-relaxed text-neutral-400">
+            Организатор подготовил для вас персональный план обучения
+</p>
+<!-- Карточка предмета 1 -->
+<div class="mt-8 flex items-center gap-4 rounded-2xl border border-neutral-200 p-3">
+<div class="h-12 w-12 shrink-0 rounded-xl bg-neutral-200"></div>
+<div>
+<p class="text-base font-medium text-neutral-900">Математика</p>
+<p class="text-sm text-neutral-400">Алексей Петров</p>
+</div>
+<span class="ml-auto rounded-full bg-black px-4 py-2 text-sm text-white">
+              2 000 ₽ за урок
+</span>
+</div>
+<!-- Карточка предмета 2 -->
+<div class="mt-4 flex items-center gap-4 rounded-2xl border border-neutral-200 p-3">
+<div class="h-12 w-12 shrink-0 rounded-xl bg-neutral-200"></div>
+<div>
+<p class="text-base font-medium text-neutral-900">Информатика</p>
+<p class="text-sm text-neutral-400">Мария Иванова</p>
+</div>
+<span class="ml-auto rounded-full bg-black px-4 py-2 text-sm text-white">
+              2 000 ₽ за урок
+</span>
+</div>
+<p class="mt-6 max-w-[440px] text-sm leading-relaxed text-neutral-400">
+            Стоимость зафиксирована до конца учебного года. Об изменениях сообщим заранее.
+</p>
+<button
+class="mt-6 w-full rounded-full bg-gradient-to-r from-lime-200 to-lime-400 py-5 text-base font-medium text-neutral-900 transition hover:from-lime-300 hover:to-lime-500"
+onclick="window.location.href='dashboard.html'"
+>
+            Далее
+</button>
+</div>
+</div>
+<!-- Правая часть — картинка-карточка с осьминогом -->
+<div class="hidden bg-[#f2f2f5] p-8 lg:block lg:w-1/2">
+<div class="relative h-full w-full overflow-hidden rounded-3xl">
+<!-- Картинка-фон -->
+<img src="octopus.png" alt="Маскот школы — осьминог" class="h-full w-full object-cover" />
+<!-- Логотип поверх -->
+<span class="absolute left-8 top-6 text-3xl font-medium text-white">OKTIQ</span>
+</div>
+<div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

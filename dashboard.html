@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Личный кабинет — Онлайн-школа</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+      /* На телефоне уроки всегда в один столбец */
+      @media (max-width: 640px) {
+        #todayLessons { grid-template-columns: 1fr !important; }
+      }
+    </style>
+  </head>
+  <body class="bg-[#f2f2f5]">
+    <div class="mx-auto max-w-[1120px] px-4 pt-6 pb-28 sm:px-6 lg:pb-6">
+
+      <!-- ШАПКА -->
+      <header class="flex items-center justify-between">
+        <a href="dashboard.html" class="text-2xl font-bold tracking-tight text-neutral-900">OKTIQ</a>
+        <nav class="hidden items-center gap-1 rounded-full bg-neutral-100 p-1.5 text-sm ring-1 ring-black/5 lg:flex">
+          <a href="dashboard.html" class="flex items-center gap-2 rounded-full bg-white px-4 py-2 font-medium text-neutral-900 shadow-sm">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5"/><path d="M6 9.5V20h12V9.5"/></svg>
+            Главная
+          </a>
+          <a href="schedule.html" class="flex items-center gap-2 rounded-full px-4 py-2 text-neutral-600 hover:bg-white/70">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>
+            Расписание
+          </a>
+          <a href="tutors.html" class="flex items-center gap-2 rounded-full px-4 py-2 text-neutral-600 hover:bg-white/70">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><path d="M16 6a3 3 0 0 1 0 6M21 19a5 5 0 0 0-4-4.9"/></svg>
+            Репетиторы
+          </a>
+          <a href="homework.html" class="flex items-center gap-2 rounded-full px-4 py-2 text-neutral-600 hover:bg-white/70">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5h6a1 1 0 0 1 1 1V6a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-.5a1 1 0 0 1 1-1z"/><path d="M8 5.5H6.2A1.7 1.7 0 0 0 4.5 7.2v11.6A1.7 1.7 0 0 0 6.2 20.5h11.6a1.7 1.7 0 0 0 1.7-1.7V7.2a1.7 1.7 0 0 0-1.7-1.7H16"/><path d="m8.5 13 2 2 4-4"/></svg>
+            Домашние задания
+          </a>
+          <a href="payment.html" class="flex items-center gap-2 rounded-full px-4 py-2 text-neutral-600 hover:bg-white/70">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg>
+            Оплата
+          </a>
+        </nav>
+        <div class="flex items-center gap-3 rounded-full bg-white p-1.5 pl-3 shadow-sm">
+          <button id="openDrawer" class="flex h-8 w-8 items-center justify-center text-neutral-500 hover:text-neutral-900">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 7 2 7H4s2-2 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+          </button>
+          <a href="profile.html" class="flex items-center gap-2">
+            <div class="h-9 w-9 rounded-full bg-neutral-200"></div>
+            <span class="pr-2 text-sm font-medium text-neutral-700">Данил &#9662;</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- ПРИВЕТСТВИЕ -->
+      <div class="mt-8">
+        <h1 id="greeting" class="text-4xl font-medium text-neutral-900">Доброе утро, Данил!</h1>
+        <p id="greetingSub" class="mt-2 text-base text-neutral-400">&nbsp;</p>
+      </div>
+
+      <!-- ЕДИНАЯ СЕТКА -->
+      <div class="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
+
+        <!-- ЛЕВАЯ КОЛОНКА -->
+        <div class="flex flex-col gap-6 lg:col-span-2">
+
+          <!-- Ваши ближайшие уроки -->
+          <div class="rounded-3xl bg-white p-6 shadow-sm">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <h2 class="text-xl font-medium text-neutral-900">Ваши ближайшие уроки</h2>
+                <span id="todayCount" class="flex h-6 w-6 items-center justify-center rounded-full bg-neutral-100 text-xs text-neutral-600">0</span>
+              </div>
+              <a href="schedule.html" class="flex items-center gap-1 text-sm text-neutral-500 hover:text-neutral-900">Расписание &#8250;</a>
+            </div>
+            <!-- Карточки уроков строятся скриптом; число колонок задаётся скриптом -->
+            <div id="todayLessons" class="mt-6 grid gap-4"></div>
+          </div>
+
+          <!-- Мои цели по предметам -->
+          <div id="goalsCard" class="rounded-3xl bg-white p-6 shadow-sm">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xl font-medium text-neutral-900">Мои цели</h2>
+              <button id="addGoalBtn" class="flex items-center gap-1.5 rounded-full bg-neutral-100 px-4 py-2 text-sm font-medium text-neutral-700 transition hover:bg-neutral-200">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                Добавить цель
+              </button>
+            </div>
+            <div id="goalsList" class="mt-5 flex flex-col gap-5"></div>
+          </div>
+
+          <!-- Как прошёл урок? -->
+          <div id="feedbackCard" class="rounded-3xl bg-white p-6 shadow-sm">
+            <div id="feedbackInner">
+              <div class="flex items-center gap-3">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-neutral-100"><img id="fb-image" src="math.png" alt="" class="h-9 w-auto object-contain" /></div>
+                <div>
+                  <h2 class="text-lg font-medium text-neutral-900">Как прошёл прошлый урок?</h2>
+                  <p id="fb-when" class="text-sm text-neutral-400">&nbsp;</p>
+                </div>
+              </div>
+              <div id="fb-stars" class="mt-5 flex items-center gap-2"></div>
+              <div id="fb-chips" class="mt-4 flex flex-wrap gap-2"></div>
+              <button id="fb-submit" disabled class="mt-5 w-full cursor-not-allowed rounded-full bg-neutral-100 py-3 text-sm font-medium text-neutral-400 transition">Оставить отзыв</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ПРАВАЯ КОЛОНКА -->
+        <div class="flex flex-col gap-6">
+
+          <!-- Баланс (тёмная карточка) -->
+          <div class="rounded-3xl bg-neutral-900 p-6 shadow-sm">
+            <div class="flex items-baseline gap-2">
+              <h2 class="text-lg font-medium text-white">Текущий баланс</h2>
+              <span id="balanceLessons" class="text-xs text-neutral-400">&#8776; 7 уроков</span>
+            </div>
+            <p id="balanceAmount" class="mt-3 text-4xl font-medium text-white">15 000 <span class="text-lime-400">&#8381;</span></p>
+            <a href="payment.html" class="mt-6 block w-full rounded-full bg-neutral-700 py-3 text-center text-sm font-medium text-white hover:bg-neutral-600">Пополнить баланс</a>
+          </div>
+
+          <!-- Ударный режим (тёмная карточка с картинкой) -->
+          <div class="relative overflow-hidden rounded-3xl bg-neutral-900 p-6 shadow-sm">
+            <div class="relative z-10">
+              <h2 class="text-lg font-medium text-white">Ударный режим</h2>
+              <p class="mt-1 text-sm text-neutral-400">Занятия без отмен<br />и пропусков</p>
+            </div>
+            <!-- Картинка огненного осьминога справа -->
+            <img src="fire.png" alt="" class="pointer-events-none absolute bottom-0 right-0 h-48 w-auto object-contain" />
+            <!-- Число в кружке слева снизу -->
+            <div class="relative z-10 mt-16 flex h-20 w-20 items-center justify-center rounded-full bg-black/40">
+              <span id="streakNumber" class="text-4xl font-medium text-white">0</span>
+            </div>
+          </div>
+
+          <!-- Домашние задания (виджет) -->
+          <div id="hwWidgetCard" class="rounded-3xl bg-white p-6 shadow-sm">
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg font-medium text-neutral-900">Домашние задания</h2>
+              <span id="hwWidgetBadge" class="flex h-6 w-6 items-center justify-center rounded-full bg-neutral-100 text-xs text-neutral-600">0</span>
+            </div>
+            <div id="hwWidgetBody" class="mt-4"></div>
+            <a href="homework.html" class="mt-4 block w-full rounded-full bg-neutral-100 py-3 text-center text-sm font-medium text-neutral-900 transition hover:bg-neutral-200">К заданиям</a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ОКНО УРОКА -->
+    <div id="lessonModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/40 p-4">
+      <div class="w-full max-w-[420px] rounded-3xl bg-white p-6 shadow-xl">
+        <div class="flex items-start gap-3">
+          <img id="m-image" src="math.png" alt="" class="h-12 w-12 shrink-0 rounded-2xl bg-neutral-100 object-contain p-1" />
+          <div class="flex-1">
+            <h2 id="m-subject" class="text-xl font-medium text-neutral-900">Математика</h2>
+            <span id="m-status" class="mt-1 inline-block rounded-full bg-neutral-100 px-2 py-0.5 text-xs text-neutral-600">Сегодня</span>
+          </div>
+          <button onclick="closeLesson()" class="flex h-8 w-8 items-center justify-center rounded-full text-neutral-500 hover:bg-neutral-100">&#10005;</button>
+        </div>
+        <div class="mt-5 space-y-4">
+          <div class="flex gap-3">
+            <span class="text-neutral-400">&#128196;</span>
+            <div><p class="text-xs text-neutral-400">Тема урока</p><p id="m-topic" class="text-sm font-medium text-neutral-900"></p></div>
+          </div>
+          <div class="flex gap-3">
+            <span class="text-neutral-400">&#128100;</span>
+            <div><p class="text-xs text-neutral-400">Преподаватель</p><p id="m-teacher" class="text-sm font-medium text-neutral-900"></p></div>
+          </div>
+          <div class="flex gap-3">
+            <span class="text-neutral-400">&#128197;</span>
+            <div><p class="text-xs text-neutral-400">Дата и время</p><p class="text-sm font-medium text-neutral-900"><span id="m-date"></span> &#183; <span id="m-time"></span></p></div>
+          </div>
+        </div>
+        <button id="m-join" class="mt-6 w-full rounded-full bg-black py-4 text-sm font-medium text-white hover:bg-neutral-800">Подключиться</button>
+      </div>
+    </div>
+
+    <!-- ОКНО ЦЕЛИ -->
+    <div id="goalModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/40 p-4">
+      <div class="w-full max-w-[420px] rounded-3xl bg-white p-6 shadow-xl">
+        <div class="flex items-center justify-between">
+          <h2 id="goalModalTitle" class="text-xl font-medium text-neutral-900">Новая цель</h2>
+          <button onclick="closeGoalModal()" class="flex h-8 w-8 items-center justify-center rounded-full text-neutral-500 hover:bg-neutral-100">&#10005;</button>
+        </div>
+        <div class="mt-5 space-y-4">
+          <div>
+            <label class="mb-2 block text-xs font-medium text-neutral-500">Предмет</label>
+            <div id="goalSubjects" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div>
+            <label class="mb-2 block text-xs font-medium text-neutral-500">Цель</label>
+            <input id="goalName" type="text" placeholder="Например, Подготовка к ЕГЭ" class="w-full rounded-xl border border-neutral-200 px-4 py-3 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-400 focus:outline-none" />
+          </div>
+          <div>
+            <label class="mb-2 block text-xs font-medium text-neutral-500">Сколько уроков нужно</label>
+            <input id="goalTarget" type="number" min="1" placeholder="30" class="w-full rounded-xl border border-neutral-200 px-4 py-3 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-400 focus:outline-none" />
+          </div>
+          <p id="goalError" class="hidden text-xs text-red-500">Выберите предмет, укажите цель и число уроков.</p>
+        </div>
+        <div class="mt-6 flex items-center gap-3">
+          <button id="goalDelete" onclick="deleteGoal(goalEditId)" class="hidden rounded-full bg-neutral-100 px-6 py-3.5 text-sm font-medium text-red-500 transition hover:bg-red-50">Удалить</button>
+          <button id="goalSave" onclick="saveGoal()" class="flex-1 rounded-full bg-gradient-to-r from-lime-300 to-lime-500 py-3.5 text-sm font-medium text-neutral-900 transition hover:from-lime-400 hover:to-lime-600">Сохранить</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ПАНЕЛЬ УВЕДОМЛЕНИЙ (открывается по колокольчику в шапке) -->
+    <div id="drawer" class="pointer-events-none fixed inset-0 z-50 opacity-0 transition-opacity duration-300">
+      <div id="overlay" class="absolute inset-0 bg-black/30"></div>
+      <aside id="panel" class="absolute right-0 top-0 flex h-full w-full max-w-[420px] translate-x-full flex-col bg-white shadow-xl transition-transform duration-300">
+        <div class="flex items-center justify-between border-b border-neutral-100 px-6 py-5">
+          <div class="flex items-center gap-2">
+            <span class="text-xl text-neutral-400">&#128276;</span>
+            <h2 class="text-xl font-medium text-neutral-900">Уведомления</h2>
+          </div>
+          <button id="closeDrawer" class="flex h-9 w-9 items-center justify-center rounded-full text-neutral-500 hover:bg-neutral-100">&#10005;</button>
+        </div>
+        <div class="flex-1 overflow-y-auto px-6 py-5">
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-neutral-400">Сегодня</span>
+            <a href="#" class="text-sm font-medium text-neutral-900 hover:text-neutral-600">Прочитать все</a>
+          </div>
+          <div class="mt-3 flex flex-col gap-3">
+            <div class="flex items-center gap-3 rounded-2xl border border-neutral-200 p-3">
+              <div class="h-10 w-10 shrink-0 rounded-full bg-neutral-200"></div>
+              <div>
+                <p class="text-sm text-neutral-900">Урок по математике через 2 часа</p>
+                <p class="text-xs text-neutral-400">13:00</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 rounded-2xl border border-neutral-200 p-3">
+              <div class="h-10 w-10 shrink-0 rounded-full bg-neutral-200"></div>
+              <div>
+                <p class="text-sm text-neutral-900">Новое ДЗ по математике</p>
+                <p class="text-xs text-neutral-400">Вчера</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 rounded-2xl border border-neutral-200 p-3">
+              <div class="h-10 w-10 shrink-0 rounded-full bg-neutral-200"></div>
+              <div>
+                <p class="text-sm text-neutral-900">Баланс скоро закончится, осталось на 1 урок</p>
+                <p class="text-xs text-neutral-400">20 нояб.</p>
+              </div>
+            </div>
+          </div>
+          <p class="mt-6 text-sm text-neutral-400">Ранее</p>
+          <div class="mt-3 flex flex-col gap-3">
+            <div class="flex items-center gap-3 rounded-2xl border border-neutral-200 p-3">
+              <div class="h-10 w-10 shrink-0 rounded-full bg-neutral-200"></div>
+              <div>
+                <p class="text-sm text-neutral-900">Баланс пополнен на 10 000 &#8381;</p>
+                <p class="text-xs text-neutral-400">20 нояб., 14:30</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 rounded-2xl border border-neutral-200 p-3">
+              <div class="h-10 w-10 shrink-0 rounded-full bg-neutral-200"></div>
+              <div>
+                <p class="text-sm text-neutral-900">Урок по физике завершён</p>
+                <p class="text-xs text-neutral-400">19 нояб., 12:00</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Общий список уроков и функции -->
+    <script src="lessons.js"></script>
+    <script src="homework.js"></script>
+
+    <script>
+      // Картинка осьминога под реальный предмет урока.
+      function subjectImage(subject) {
+        const s = (subject || "").toLowerCase();
+        if (s.indexOf("матем") !== -1) return "math.png";   // Математика
+        if (s.indexOf("информ") !== -1) return "info.png";  // Информатика
+        return "math.png"; // запасной вариант, если предмет неизвестен
+      }
+
+      function timeGreeting() {
+        const h = new Date().getHours();
+        if (h < 12) return "Доброе утро";
+        if (h < 18) return "Добрый день";
+        return "Добрый вечер";
+      }
+
+      // "12:00" -> минуты от полуночи
+      function timeToMin(t) {
+        const m = /^(\d{1,2}):(\d{2})/.exec(String(t || ""));
+        return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : null;
+      }
+
+      const personIcon = '<svg class="mt-0.5 h-4 w-4 shrink-0 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>';
+      const calIcon = '<svg class="mt-0.5 h-4 w-4 shrink-0 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>';
+
+      function badge(text) {
+        return '<span class="rounded-full bg-white px-3 py-1 text-xs font-medium text-neutral-700 shadow-sm">' + text + '</span>';
+      }
+
+      // Уроки, отрисованные на экране (для окна урока по индексу)
+      let RENDERED = [];
+
+      // Вертикальная карточка (когда уроков несколько)
+      function verticalCard(l, badgeText, dateLabel, canJoin, index) {
+        const timeStr = fmtTime(l.start) + " — " + fmtTime(l.end);
+        const trial = l.trial ? badge("Пробный урок") : "";
+        const btn = canJoin
+          ? '<button onclick="openLesson(' + index + ')" class="w-full rounded-full bg-black py-3.5 text-sm font-medium text-white transition hover:bg-neutral-800">Подключиться</button>'
+          : '<button disabled class="w-full cursor-not-allowed rounded-full bg-neutral-100 py-3.5 text-sm font-medium text-neutral-400">Ожидайте ссылку</button>';
+        return '<div class="flex h-full flex-col rounded-3xl bg-neutral-50 p-3">' +
+          '<div class="relative flex h-52 items-center justify-center overflow-hidden rounded-2xl bg-neutral-100">' +
+            '<div class="absolute left-3 top-3 z-10 flex flex-wrap gap-2">' + badge(badgeText) + trial + '</div>' +
+            '<img src="' + subjectImage(l.subject) + '" alt="' + l.subject + '" class="h-44 w-auto object-contain" />' +
+          '</div>' +
+          '<div class="flex flex-1 flex-col px-2 pb-1 pt-4">' +
+            '<p class="text-lg font-medium text-neutral-900">' + l.subject + '</p>' +
+            '<p class="mt-1 text-sm text-neutral-500">' + l.topic + '</p>' +
+            '<div class="mt-4 flex items-start gap-2.5">' + personIcon + '<div><p class="text-xs text-neutral-400">Преподаватель</p><p class="text-sm font-medium text-neutral-900">' + l.teacher + '</p></div></div>' +
+            '<div class="mt-3 flex items-start gap-2.5">' + calIcon + '<div><p class="text-xs text-neutral-400">Дата и время</p><p class="text-sm font-medium text-neutral-900">' + dateLabel + ' &#183; ' + timeStr + '</p></div></div>' +
+            '<div class="mt-auto pt-5">' + btn + '</div>' +
+          '</div>' +
+        '</div>';
+      }
+
+      // Широкая горизонтальная карточка (когда урок один)
+      function horizontalCard(l, badgeText, dateLabel, canJoin, index) {
+        const timeStr = fmtTime(l.start) + " — " + fmtTime(l.end);
+        const trial = l.trial ? badge("Пробный урок") : "";
+        const btn = canJoin
+          ? '<button onclick="openLesson(' + index + ')" class="mt-6 w-full rounded-full bg-black py-4 text-base font-medium text-white transition hover:bg-neutral-800">Подключиться</button>'
+          : '<button disabled class="mt-6 w-full cursor-not-allowed rounded-full bg-neutral-100 py-4 text-base font-medium text-neutral-400">Ожидайте ссылку</button>';
+        return '<div class="flex flex-col gap-4 rounded-3xl bg-neutral-50 p-4 sm:flex-row sm:items-center">' +
+          '<div class="relative flex h-64 items-center justify-center overflow-hidden rounded-2xl bg-neutral-100 sm:h-80 sm:w-80 sm:shrink-0">' +
+            '<div class="absolute left-3 top-3 z-10 flex flex-wrap gap-2">' + badge(badgeText) + trial + '</div>' +
+            '<img src="' + subjectImage(l.subject) + '" alt="' + l.subject + '" class="h-56 w-auto object-contain sm:h-72" />' +
+          '</div>' +
+          '<div class="flex flex-1 flex-col px-1 sm:px-6">' +
+            '<p class="text-2xl font-medium text-neutral-900">' + l.subject + '</p>' +
+            '<p class="mt-1.5 text-sm text-neutral-500">' + l.topic + '</p>' +
+            '<div class="mt-5 flex items-start gap-2.5">' + personIcon + '<div><p class="text-xs text-neutral-400">Преподаватель</p><p class="text-sm font-medium text-neutral-900">' + l.teacher + '</p></div></div>' +
+            '<div class="mt-3 flex items-start gap-2.5">' + calIcon + '<div><p class="text-xs text-neutral-400">Дата и время</p><p class="text-sm font-medium text-neutral-900">' + dateLabel + ' &#183; ' + timeStr + '</p></div></div>' +
+            btn +
+          '</div>' +
+        '</div>';
+      }
+
+      function renderToday() {
+        const all = (typeof LESSONS !== "undefined" && LESSONS) ? LESSONS : [];
+        const now = new Date();
+        const nowM = now.getHours() * 60 + now.getMinutes();
+        const todayIdx = todayIndex();
+        const tomorrowIdx = (todayIdx + 1) % 7;
+
+        const tomorrowDate = new Date(now);
+        tomorrowDate.setDate(now.getDate() + 1);
+
+        function labelFor(offset) {
+          const d = offset === 0 ? now : tomorrowDate;
+          const idx = offset === 0 ? todayIdx : tomorrowIdx;
+          return WD_FULL[idx] + ", " + d.getDate() + " " + MONTHS_GEN[d.getMonth()];
+        }
+
+        // Уроки на ближайшие сутки (24 часа)
+        const upcoming = [];
+        lessonsForDay(todayIdx).forEach(function (l) {
+          const e = timeToMin(fmtTime(l.end));
+          const s = timeToMin(fmtTime(l.start));
+          if (e === null || e >= nowM) upcoming.push({ l: l, offset: 0, key: (s === null ? 0 : s) });
+        });
+        lessonsForDay(tomorrowIdx).forEach(function (l) {
+          const s = timeToMin(fmtTime(l.start));
+          if (s !== null && s <= nowM) upcoming.push({ l: l, offset: 1, key: 1440 + s });
+        });
+        upcoming.sort(function (a, b) { return a.key - b.key; });
+
+        const n = upcoming.length;
+        const box = document.getElementById("todayLessons");
+
+        document.getElementById("todayCount").textContent = n;
+        document.getElementById("streakNumber").textContent = all.length;
+
+        // Состояние 1: новый пользователь — уроков нет вообще
+        if (all.length === 0) {
+          RENDERED = [];
+          document.getElementById("greeting").textContent = "Добро пожаловать, Данил!";
+          document.getElementById("greetingSub").textContent = "Настройте профиль и запланируйте первый урок для начала обучения.";
+          document.getElementById("balanceAmount").innerHTML = '0 <span class="text-lime-400">&#8381;</span>';
+          document.getElementById("balanceLessons").textContent = "≈ 0 уроков";
+          box.style.gridTemplateColumns = "1fr";
+          box.innerHTML =
+            '<div class="flex flex-col items-center justify-center rounded-3xl border border-dashed border-neutral-300 px-6 py-20 text-center">' +
+              '<p class="text-xl font-medium text-neutral-900">Запланируйте первый урок</p>' +
+              '<p class="mt-1 text-sm text-neutral-400">Выберите репетитора и запишитесь на пробный урок</p>' +
+              '<a href="tutors.html" class="mt-5 inline-block rounded-full bg-gradient-to-r from-lime-200 to-lime-400 px-7 py-3.5 text-sm font-medium text-neutral-900 transition hover:from-lime-300 hover:to-lime-500">Найти репетитора</a>' +
+            '</div>';
+          return;
+        }
+
+        document.getElementById("greeting").textContent = timeGreeting() + ", Данил!";
+
+        // Состояние 2: уроки есть, но в ближайшие сутки ничего
+        if (n === 0) {
+          RENDERED = [];
+          document.getElementById("greetingSub").textContent = "На ближайшие сутки занятий нет. Хорошего дня";
+          box.style.gridTemplateColumns = "1fr";
+          box.innerHTML =
+            '<div class="flex flex-col items-center justify-center rounded-3xl border border-dashed border-neutral-300 px-6 py-16 text-center">' +
+              '<p class="text-lg font-medium text-neutral-900">На ближайшие сутки занятий нет</p>' +
+              '<p class="mt-1 text-sm text-neutral-400">Загляните в расписание, чтобы увидеть будущие уроки</p>' +
+              '<a href="schedule.html" class="mt-5 inline-block rounded-full bg-gradient-to-r from-lime-200 to-lime-400 px-7 py-3.5 text-sm font-medium text-neutral-900 transition hover:from-lime-300 hover:to-lime-500">Открыть расписание</a>' +
+            '</div>';
+          return;
+        }
+
+        // Состояние 3: есть ближайшие уроки
+        document.getElementById("greetingSub").textContent = "Сегодня у вас " + n + " " + lessonWord(n) + ". Хорошего дня";
+
+        // Запоминаем отрисованные уроки (для окна урока по индексу)
+        RENDERED = upcoming.map(function (it) {
+          return { l: it.l, badgeText: it.offset === 0 ? "Сегодня" : "Завтра", dateLabel: labelFor(it.offset) };
+        });
+
+        // Колонки зависят от количества: мало уроков — крупные, много — мельче (до 3 в ряд)
+        const cols = Math.min(n, 3);
+        box.style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 1fr))";
+
+        // Один урок — широкая горизонтальная карточка
+        if (n === 1) {
+          const r = RENDERED[0];
+          box.innerHTML = horizontalCard(r.l, r.badgeText, r.dateLabel, upcoming[0].offset === 0, 0);
+          return;
+        }
+
+        // Несколько уроков — вертикальные карточки
+        let html = "";
+        upcoming.forEach(function (it, i) {
+          const r = RENDERED[i];
+          const canJoin = (i === 0 && it.offset === 0); // подключиться можно к ближайшему сегодняшнему
+          html += verticalCard(r.l, r.badgeText, r.dateLabel, canJoin, i);
+        });
+        box.innerHTML = html;
+      }
+
+      // === Окно урока ===
+      const lessonModal = document.getElementById("lessonModal");
+      let currentLink = "";
+      function openLesson(i) {
+        const r = RENDERED[i];
+        if (!r) return;
+        const l = r.l;
+        document.getElementById("m-subject").textContent = l.subject;
+        document.getElementById("m-topic").textContent = l.topic;
+        document.getElementById("m-teacher").textContent = l.teacher;
+        document.getElementById("m-date").textContent = r.dateLabel;
+        document.getElementById("m-time").textContent = fmtTime(l.start) + " — " + fmtTime(l.end);
+        document.getElementById("m-status").textContent = r.badgeText;
+        document.getElementById("m-image").src = subjectImage(l.subject);
+        currentLink = l.link || ""; // ссылка на онлайн-урок, если задана в lessons.js
+        lessonModal.classList.remove("hidden");
+        lessonModal.classList.add("flex");
+      }
+      function closeLesson() {
+        lessonModal.classList.add("hidden");
+        lessonModal.classList.remove("flex");
+      }
+      lessonModal.addEventListener("click", function (e) { if (e.target === lessonModal) closeLesson(); });
+      document.getElementById("m-join").addEventListener("click", function () {
+        if (currentLink) window.open(currentLink, "_blank");
+      });
+
+      // === Панель уведомлений (по колокольчику) ===
+      const drawer = document.getElementById("drawer");
+      const panel = document.getElementById("panel");
+      const openBtn = document.getElementById("openDrawer");
+      const closeBtn = document.getElementById("closeDrawer");
+      const overlay = document.getElementById("overlay");
+      function openDrawer() { drawer.classList.remove("opacity-0", "pointer-events-none"); panel.classList.remove("translate-x-full"); }
+      function closeDrawer() { drawer.classList.add("opacity-0", "pointer-events-none"); panel.classList.add("translate-x-full"); }
+      openBtn.addEventListener("click", openDrawer);
+      closeBtn.addEventListener("click", closeDrawer);
+      overlay.addEventListener("click", closeDrawer);
+
+      // === Цели по предметам ===
+      // Прогресс (current) считается автоматически по числу уроков предмета.
+      // Цели можно добавлять, редактировать и удалять прямо на дашборде.
+      let GOALS = [
+        { id: 1, subject: "Математика",  goal: "Подготовка к ЕГЭ",        target: 30 },
+        { id: 2, subject: "Информатика", goal: "Основы программирования",  target: 12 }
+      ];
+      let goalSeq = 3;          // следующий id для новой цели
+      let goalDraftSubject = ""; // выбранный предмет в окне
+      let goalEditId = null;     // id редактируемой цели (null = новая)
+
+      // Сколько уроков по предмету уже в расписании (прогресс к цели)
+      function subjectLessonCount(subject) {
+        const s = (subject || "").toLowerCase();
+        return (typeof LESSONS !== "undefined" && LESSONS ? LESSONS : []).filter(function (l) {
+          return (l.subject || "").toLowerCase() === s;
+        }).length;
+      }
+      // Предметы, по которым можно поставить цель
+      function availableSubjects() {
+        const set = [];
+        (typeof LESSONS !== "undefined" && LESSONS ? LESSONS : []).forEach(function (l) {
+          if (l.subject && set.indexOf(l.subject) === -1) set.push(l.subject);
+        });
+        return set.length ? set : ["Математика", "Информатика"];
+      }
+
+      // Есть ли у ученика уроки вообще (чтобы скрыть блоки у нового пользователя)
+      const hasLessons = (typeof LESSONS !== "undefined" && LESSONS && LESSONS.length > 0);
+
+      // Последний завершившийся сегодня урок (для блока отзыва)
+      function lastCompletedToday() {
+        const now = new Date();
+        const nowM = now.getHours() * 60 + now.getMinutes();
+        let best = null, bestM = -1;
+        lessonsForDay(todayIndex()).forEach(function (l) {
+          const e = timeToMin(fmtTime(l.end));
+          if (e !== null && e <= nowM && e > bestM) { best = l; bestM = e; }
+        });
+        return best;
+      }
+
+      // === Блок "Мои цели" ===
+      function renderGoals() {
+        const card = document.getElementById("goalsCard");
+        if (!hasLessons) { card.style.display = "none"; return; }
+        const box = document.getElementById("goalsList");
+        if (!GOALS.length) {
+          box.innerHTML =
+            '<div class="rounded-2xl border border-dashed border-neutral-300 px-6 py-10 text-center">' +
+              '<p class="text-sm font-medium text-neutral-900">Целей пока нет</p>' +
+              '<p class="mx-auto mt-1 max-w-[280px] text-xs text-neutral-400">Поставьте цель по предмету — прогресс будет считаться по вашим урокам</p>' +
+              '<button onclick="openGoalModal(null)" class="mt-4 rounded-full bg-gradient-to-r from-lime-300 to-lime-500 px-6 py-2.5 text-sm font-medium text-neutral-900 transition hover:from-lime-400 hover:to-lime-600">Поставить цель</button>' +
+            '</div>';
+          return;
+        }
+        box.innerHTML = GOALS.map(function (g) {
+          const current = subjectLessonCount(g.subject);
+          const pct = g.target ? Math.min(100, Math.round(current / g.target * 100)) : 0;
+          return '<div>' +
+            '<div class="flex items-center justify-between gap-3">' +
+              '<div class="flex min-w-0 items-center gap-3">' +
+                '<div class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-neutral-100"><img src="' + subjectImage(g.subject) + '" alt="" class="h-8 w-auto object-contain" /></div>' +
+                '<div class="min-w-0"><p class="truncate text-sm font-medium text-neutral-900">' + g.subject + '</p><p class="truncate text-xs text-neutral-400">' + g.goal + '</p></div>' +
+              '</div>' +
+              '<div class="flex shrink-0 items-center gap-1.5">' +
+                '<span class="mr-1 text-sm font-medium text-neutral-900">' + current + ' / ' + g.target + '</span>' +
+                '<button onclick="openGoalModal(' + g.id + ')" title="Изменить" class="flex h-7 w-7 items-center justify-center rounded-full text-neutral-400 transition hover:bg-neutral-100 hover:text-neutral-700"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>' +
+                '<button onclick="deleteGoal(' + g.id + ')" title="Удалить" class="flex h-7 w-7 items-center justify-center rounded-full text-neutral-400 transition hover:bg-red-50 hover:text-red-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg></button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-neutral-100"><div class="h-full rounded-full bg-gradient-to-r from-lime-300 to-lime-500" style="width:' + pct + '%"></div></div>' +
+          '</div>';
+        }).join("");
+      }
+
+      // === Управление целями (добавить / изменить / удалить) ===
+      const goalModal = document.getElementById("goalModal");
+      function renderGoalSubjects() {
+        document.getElementById("goalSubjects").innerHTML = availableSubjects().map(function (s) {
+          const active = s === goalDraftSubject;
+          const cls = active ? "bg-neutral-900 text-white" : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200";
+          return '<button type="button" data-subj="' + s + '" class="goal-subj rounded-full px-4 py-2 text-sm font-medium transition ' + cls + '">' + s + '</button>';
+        }).join("");
+      }
+      function openGoalModal(id) {
+        goalEditId = (id === null || id === undefined) ? null : id;
+        document.getElementById("goalError").classList.add("hidden");
+        const delBtn = document.getElementById("goalDelete");
+        if (goalEditId === null) {
+          document.getElementById("goalModalTitle").textContent = "Новая цель";
+          goalDraftSubject = availableSubjects()[0] || "";
+          document.getElementById("goalName").value = "";
+          document.getElementById("goalTarget").value = "";
+          delBtn.classList.add("hidden");
+        } else {
+          const g = GOALS.find(function (x) { return x.id === goalEditId; });
+          if (!g) return;
+          document.getElementById("goalModalTitle").textContent = "Изменить цель";
+          goalDraftSubject = g.subject;
+          document.getElementById("goalName").value = g.goal;
+          document.getElementById("goalTarget").value = g.target;
+          delBtn.classList.remove("hidden");
+        }
+        renderGoalSubjects();
+        goalModal.classList.remove("hidden");
+        goalModal.classList.add("flex");
+      }
+      function closeGoalModal() { goalModal.classList.add("hidden"); goalModal.classList.remove("flex"); }
+      goalModal.addEventListener("click", function (e) { if (e.target === goalModal) closeGoalModal(); });
+      document.getElementById("goalSubjects").addEventListener("click", function (e) {
+        const b = e.target.closest(".goal-subj"); if (!b) return;
+        goalDraftSubject = b.dataset.subj;
+        renderGoalSubjects();
+      });
+      function saveGoal() {
+        const name = document.getElementById("goalName").value.trim();
+        const target = parseInt(document.getElementById("goalTarget").value, 10);
+        if (!goalDraftSubject || !name || !target || target < 1) {
+          document.getElementById("goalError").classList.remove("hidden");
+          return;
+        }
+        if (goalEditId === null) {
+          GOALS.push({ id: goalSeq++, subject: goalDraftSubject, goal: name, target: target });
+        } else {
+          const g = GOALS.find(function (x) { return x.id === goalEditId; });
+          if (g) { g.subject = goalDraftSubject; g.goal = name; g.target = target; }
+        }
+        closeGoalModal();
+        renderGoals();
+      }
+      function deleteGoal(id) {
+        GOALS = GOALS.filter(function (x) { return x.id !== id; });
+        closeGoalModal();
+        renderGoals();
+      }
+
+      // === Виджет "Домашние задания" ===
+      function renderHomeworkWidget() {
+        const card = document.getElementById("hwWidgetCard");
+        if (!hasLessons) { card.style.display = "none"; return; }
+        const hw = (typeof HOMEWORK !== "undefined" && HOMEWORK) ? HOMEWORK : [];
+        const active = hw.filter(function (h) { return h.status === "todo" || h.status === "overdue"; });
+        document.getElementById("hwWidgetBadge").textContent = active.length;
+        const next = active[0];
+        const body = document.getElementById("hwWidgetBody");
+        if (!next) {
+          body.innerHTML = '<div class="rounded-2xl bg-neutral-50 p-4 text-center text-sm text-neutral-400">Все задания выполнены 🎉</div>';
+          return;
+        }
+        const dueColor = next.status === "overdue" ? "text-red-500" : "text-neutral-500";
+        body.innerHTML =
+          '<div class="flex items-center gap-3 rounded-2xl bg-neutral-50 p-3">' +
+            '<div class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-neutral-100"><img src="' + subjectImage(next.subject) + '" alt="" class="h-9 w-auto object-contain" /></div>' +
+            '<div class="min-w-0">' +
+              '<p class="truncate text-sm font-medium text-neutral-900">' + next.title + '</p>' +
+              '<p class="text-xs ' + dueColor + '">Срок: ' + next.due + '</p>' +
+            '</div>' +
+          '</div>';
+      }
+
+      // === Блок "Как прошёл урок?" ===
+      let fbRating = 0;
+      let fbChip = "";
+      const FB_CHIPS = ["Всё понятно", "Нужно повторить", "Было сложно"];
+
+      function starHtml(i, filled) {
+        const color = filled ? "text-amber-400" : "text-neutral-300";
+        return '<button type="button" data-star="' + i + '" class="fb-star ' + color + ' transition hover:scale-110">' +
+          '<svg class="h-8 w-8" viewBox="0 0 24 24" fill="' + (filled ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"/></svg>' +
+        '</button>';
+      }
+      function paintStars(upTo) {
+        let h = "";
+        for (let i = 1; i <= 5; i++) h += starHtml(i, i <= upTo);
+        document.getElementById("fb-stars").innerHTML = h;
+      }
+      function enableFbSubmit() {
+        const s = document.getElementById("fb-submit");
+        s.disabled = false;
+        s.className = "mt-5 w-full rounded-full bg-gradient-to-r from-lime-300 to-lime-500 py-3 text-sm font-medium text-neutral-900 transition hover:from-lime-400 hover:to-lime-600";
+      }
+      function renderFeedback() {
+        const card = document.getElementById("feedbackCard");
+        if (!hasLessons) { card.style.display = "none"; return; }
+        const lc = lastCompletedToday();
+        let subj, when;
+        if (lc) { subj = lc.subject; when = "Сегодня, " + fmtTime(lc.start) + " — " + fmtTime(lc.end); }
+        else if (LESSONS && LESSONS.length) { subj = LESSONS[0].subject; when = "Прошлое занятие"; }
+        else { subj = "Математика"; when = "Прошлое занятие"; }
+        document.getElementById("fb-image").src = subjectImage(subj);
+        document.getElementById("fb-when").textContent = subj + " · " + when;
+        paintStars(0);
+        document.getElementById("fb-chips").innerHTML = FB_CHIPS.map(function (c) {
+          return '<button type="button" data-chip="' + c + '" class="fb-chip rounded-full bg-neutral-100 px-4 py-2 text-sm font-medium text-neutral-600 transition hover:bg-neutral-200">' + c + '</button>';
+        }).join("");
+      }
+
+      renderToday();
+      renderGoals();
+      renderHomeworkWidget();
+      renderFeedback();
+
+      // События блока отзыва
+      const fbStarsWrap = document.getElementById("fb-stars");
+      fbStarsWrap.addEventListener("mouseover", function (e) { const b = e.target.closest(".fb-star"); if (b) paintStars(+b.dataset.star); });
+      fbStarsWrap.addEventListener("mouseleave", function () { paintStars(fbRating); });
+      fbStarsWrap.addEventListener("click", function (e) { const b = e.target.closest(".fb-star"); if (!b) return; fbRating = +b.dataset.star; paintStars(fbRating); enableFbSubmit(); });
+
+      const fbChipsWrap = document.getElementById("fb-chips");
+      fbChipsWrap.addEventListener("click", function (e) {
+        const b = e.target.closest(".fb-chip"); if (!b) return;
+        const sel = b.dataset.chip;
+        fbChip = (fbChip === sel) ? "" : sel;
+        fbChipsWrap.querySelectorAll(".fb-chip").forEach(function (c) { c.classList.remove("bg-neutral-900", "text-white"); c.classList.add("bg-neutral-100", "text-neutral-600"); });
+        if (fbChip) { b.classList.add("bg-neutral-900", "text-white"); b.classList.remove("bg-neutral-100", "text-neutral-600"); }
+      });
+
+      const addGoalBtn = document.getElementById("addGoalBtn");
+      if (addGoalBtn) addGoalBtn.addEventListener("click", function () { openGoalModal(null); });
+
+      document.getElementById("fb-submit").addEventListener("click", function () {
+        if (this.disabled) return;
+        document.getElementById("feedbackInner").innerHTML =
+          '<div class="flex flex-col items-center justify-center py-6 text-center">' +
+            '<div class="flex h-12 w-12 items-center justify-center rounded-full bg-lime-100 text-lime-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>' +
+            '<p class="mt-3 text-base font-medium text-neutral-900">Спасибо за отзыв!</p>' +
+            '<p class="mt-1 text-sm text-neutral-400">Он поможет сделать занятия лучше.</p>' +
+          '</div>';
+      });
+    </script>
+
+    <!-- НИЖНЯЯ НАВИГАЦИЯ (мобильная, видна до lg) -->
+    <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white/95 backdrop-blur lg:hidden">
+      <div class="mx-auto flex max-w-[480px] items-stretch justify-around px-1 py-1.5">
+        <a href="dashboard.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-900">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5"/><path d="M6 9.5V20h12V9.5"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Главная</span>
+        </a>
+        <a href="schedule.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-400">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Расписание</span>
+        </a>
+        <a href="tutors.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-400">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><path d="M16 6a3 3 0 0 1 0 6M21 19a5 5 0 0 0-4-4.9"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Репетиторы</span>
+        </a>
+        <a href="homework.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-400">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5h6a1 1 0 0 1 1 1V6a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-.5a1 1 0 0 1 1-1z"/><path d="M8 5.5H6.2A1.7 1.7 0 0 0 4.5 7.2v11.6A1.7 1.7 0 0 0 6.2 20.5h11.6a1.7 1.7 0 0 0 1.7-1.7V7.2a1.7 1.7 0 0 0-1.7-1.7H16"/><path d="m8.5 13 2 2 4-4"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Задания</span>
+        </a>
+        <a href="payment.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-400">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Оплата</span>
+        </a>
+      </div>
+    </nav>
+  </body>
+</html>

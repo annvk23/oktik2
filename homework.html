@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Домашние задания — Онлайн-школа</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="bg-[#f2f2f5]">
+    <div class="mx-auto max-w-[1120px] px-4 pt-6 pb-28 sm:px-6 lg:pb-6">
+
+      <!-- ШАПКА -->
+      <header class="flex items-center justify-between">
+        <a href="dashboard.html" class="text-2xl font-bold tracking-tight text-neutral-900">OKTIQ</a>
+        <nav class="hidden items-center gap-1 rounded-full bg-neutral-100 p-1.5 text-sm ring-1 ring-black/5 lg:flex">
+          <a href="dashboard.html" class="flex items-center gap-2 rounded-full px-4 py-2 text-neutral-600 hover:bg-white/70">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5"/><path d="M6 9.5V20h12V9.5"/></svg>
+            Главная
+          </a>
+          <a href="schedule.html" class="flex items-center gap-2 rounded-full px-4 py-2 text-neutral-600 hover:bg-white/70">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>
+            Расписание
+          </a>
+          <a href="tutors.html" class="flex items-center gap-2 rounded-full px-4 py-2 text-neutral-600 hover:bg-white/70">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><path d="M16 6a3 3 0 0 1 0 6M21 19a5 5 0 0 0-4-4.9"/></svg>
+            Репетиторы
+          </a>
+          <a href="homework.html" class="flex items-center gap-2 rounded-full bg-white px-4 py-2 font-medium text-neutral-900 shadow-sm">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5h6a1 1 0 0 1 1 1V6a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-.5a1 1 0 0 1 1-1z"/><path d="M8 5.5H6.2A1.7 1.7 0 0 0 4.5 7.2v11.6A1.7 1.7 0 0 0 6.2 20.5h11.6a1.7 1.7 0 0 0 1.7-1.7V7.2a1.7 1.7 0 0 0-1.7-1.7H16"/><path d="m8.5 13 2 2 4-4"/></svg>
+            Домашние задания
+          </a>
+          <a href="payment.html" class="flex items-center gap-2 rounded-full px-4 py-2 text-neutral-600 hover:bg-white/70">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg>
+            Оплата
+          </a>
+        </nav>
+        <div class="flex items-center gap-3 rounded-full bg-white p-1.5 pl-3 shadow-sm">
+          <button class="flex h-8 w-8 items-center justify-center text-neutral-500 hover:text-neutral-900">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 7 2 7H4s2-2 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+          </button>
+          <a href="profile.html" class="flex items-center gap-2">
+            <div class="h-9 w-9 rounded-full bg-neutral-200"></div>
+            <span class="pr-2 text-sm font-medium text-neutral-700">Данил &#9662;</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- ЗАГОЛОВОК -->
+      <div class="mt-8">
+        <h1 class="text-4xl font-medium text-neutral-900">Домашние задания</h1>
+        <p id="hwSub" class="mt-2 text-base text-neutral-400">&nbsp;</p>
+      </div>
+
+      <!-- СЕТКА -->
+      <div class="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
+
+        <!-- ЛЕВАЯ КОЛОНКА: список заданий -->
+        <div class="lg:col-span-2">
+          <div class="rounded-3xl bg-white p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <h2 class="text-xl font-medium text-neutral-900">Задания</h2>
+                <span id="hwCount" class="flex h-6 w-6 items-center justify-center rounded-full bg-neutral-100 text-xs text-neutral-600">0</span>
+              </div>
+              <!-- Фильтры -->
+              <div id="hwFilters" class="flex items-center gap-1 rounded-full bg-neutral-100 p-1 text-sm">
+                <button data-filter="all" class="hw-filter rounded-full bg-white px-4 py-1.5 font-medium text-neutral-900 shadow-sm">Все</button>
+                <button data-filter="active" class="hw-filter rounded-full px-4 py-1.5 text-neutral-500">Активные</button>
+                <button data-filter="review" class="hw-filter rounded-full px-4 py-1.5 text-neutral-500">На проверке</button>
+                <button data-filter="done" class="hw-filter rounded-full px-4 py-1.5 text-neutral-500">Выполненные</button>
+              </div>
+            </div>
+            <div id="hwList" class="mt-6 flex flex-col gap-4"></div>
+          </div>
+        </div>
+
+        <!-- ПРАВАЯ КОЛОНКА -->
+        <div class="flex flex-col gap-6">
+
+          <!-- Прогресс -->
+          <div class="rounded-3xl bg-white p-6 shadow-sm">
+            <h2 class="text-lg font-medium text-neutral-900">Ваш прогресс</h2>
+            <p class="mt-2 text-sm text-neutral-400">Выполнено <span id="pgDone" class="font-medium text-neutral-900">0</span> из <span id="pgTotal">0</span></p>
+            <div class="mt-4 h-2.5 w-full overflow-hidden rounded-full bg-neutral-100">
+              <div id="pgBar" class="h-full rounded-full bg-gradient-to-r from-lime-300 to-lime-500 transition-all duration-500" style="width:0%"></div>
+            </div>
+            <p id="pgHint" class="mt-3 text-xs text-neutral-400">&nbsp;</p>
+          </div>
+
+          <!-- Ближайший дедлайн (тёмная карточка) -->
+          <div class="rounded-3xl bg-neutral-900 p-6 shadow-sm">
+            <h2 class="text-lg font-medium text-white">Ближайший дедлайн</h2>
+            <div id="deadlineBody" class="mt-3"></div>
+          </div>
+
+          <!-- Подсказка -->
+          <div class="rounded-3xl bg-white p-6 shadow-sm">
+            <h2 class="text-lg font-medium text-neutral-900">Как сдать работу</h2>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-500">Откройте задание, прикрепите файлы с решением и нажмите «Сдать». После проверки преподавателем статус обновится автоматически.</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ОКНО ЗАДАНИЯ -->
+    <div id="hwModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/40 p-4">
+      <div class="w-full max-w-[460px] rounded-3xl bg-white p-6 shadow-xl">
+        <div class="flex items-start gap-3">
+          <img id="hm-image" src="math.png" alt="" class="h-12 w-12 shrink-0 rounded-2xl bg-neutral-100 object-contain p-1" />
+          <div class="flex-1">
+            <h2 id="hm-title" class="text-xl font-medium text-neutral-900"></h2>
+            <div id="hm-badge" class="mt-1"></div>
+          </div>
+          <button onclick="closeHw()" class="flex h-8 w-8 items-center justify-center rounded-full text-neutral-500 hover:bg-neutral-100">&#10005;</button>
+        </div>
+        <p id="hm-desc" class="mt-4 text-sm leading-relaxed text-neutral-600"></p>
+        <div class="mt-5 space-y-4">
+          <div class="flex gap-3">
+            <span class="text-neutral-400">&#128100;</span>
+            <div><p class="text-xs text-neutral-400">Преподаватель</p><p id="hm-teacher" class="text-sm font-medium text-neutral-900"></p></div>
+          </div>
+          <div class="flex gap-3">
+            <span class="text-neutral-400">&#9203;</span>
+            <div><p class="text-xs text-neutral-400">Срок сдачи</p><p id="hm-due" class="text-sm font-medium text-neutral-900"></p></div>
+          </div>
+        </div>
+        <button id="hm-action" class="mt-6 w-full rounded-full bg-black py-4 text-sm font-medium text-white transition hover:bg-neutral-800">Открыть задание</button>
+      </div>
+    </div>
+
+    <script src="homework.js"></script>
+    <script>
+      // === Данные домашних заданий (пример наполнения) ===
+      // status: "todo" — к выполнению, "overdue" — просрочено, "review" — на проверке, "done" — выполнено
+      // HOMEWORK подключается из homework.js
+
+      let currentFilter = "all";
+
+      function subjectImage(subject) {
+        const s = (subject || "").toLowerCase();
+        if (s.indexOf("матем") !== -1) return "math.png";
+        if (s.indexOf("информ") !== -1) return "info.png";
+        return "math.png";
+      }
+
+      const calIcon = '<svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>';
+      const checkMini = '<svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+
+      function statusBadge(status) {
+        if (status === "todo")    return '<span class="rounded-full bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-600">К выполнению</span>';
+        if (status === "review")  return '<span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-700">На проверке</span>';
+        if (status === "done")    return '<span class="inline-flex items-center gap-1 rounded-full bg-lime-100 px-3 py-1 text-xs font-medium text-lime-700">' + checkMini + 'Выполнено</span>';
+        if (status === "overdue") return '<span class="rounded-full bg-red-100 px-3 py-1 text-xs font-medium text-red-600">Просрочено</span>';
+        return "";
+      }
+
+      function dueClass(status) {
+        return status === "overdue" ? "text-red-500" : "text-neutral-500";
+      }
+
+      function actionButton(status, index) {
+        if (status === "todo" || status === "overdue") {
+          return '<button onclick="openHw(' + index + ')" class="rounded-full bg-black px-7 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-800 sm:shrink-0">Открыть</button>';
+        }
+        return '<button onclick="openHw(' + index + ')" class="rounded-full bg-neutral-100 px-7 py-2.5 text-sm font-medium text-neutral-700 transition hover:bg-neutral-200 sm:shrink-0">Посмотреть</button>';
+      }
+
+      function matchesFilter(hw) {
+        if (currentFilter === "all") return true;
+        if (currentFilter === "active") return hw.status === "todo" || hw.status === "overdue";
+        if (currentFilter === "review") return hw.status === "review";
+        if (currentFilter === "done") return hw.status === "done";
+        return true;
+      }
+
+      function row(hw, index) {
+        return '<div class="flex flex-col gap-3 rounded-2xl bg-neutral-50 p-4 sm:flex-row sm:items-center">' +
+          '<div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-neutral-100">' +
+            '<img src="' + subjectImage(hw.subject) + '" alt="" class="h-12 w-auto object-contain" />' +
+          '</div>' +
+          '<div class="min-w-0 flex-1">' +
+            statusBadge(hw.status) +
+            '<p class="mt-2 font-medium text-neutral-900">' + hw.title + '</p>' +
+            '<p class="mt-0.5 text-xs text-neutral-400">' + hw.subject + ' · ' + hw.teacher + '</p>' +
+            '<div class="mt-1.5 flex items-center gap-1.5 text-xs ' + dueClass(hw.status) + '">' + calIcon + '<span>Срок: ' + hw.due + '</span></div>' +
+          '</div>' +
+          actionButton(hw.status, index) +
+        '</div>';
+      }
+
+      function render() {
+        const list = document.getElementById("hwList");
+        const shown = HOMEWORK.map(function (h, i) { return { h: h, i: i }; }).filter(function (x) { return matchesFilter(x.h); });
+        document.getElementById("hwCount").textContent = shown.length;
+
+        if (shown.length === 0) {
+          list.innerHTML = '<div class="rounded-2xl border border-dashed border-neutral-300 px-6 py-16 text-center"><p class="text-sm text-neutral-400">В этой категории заданий нет</p></div>';
+          return;
+        }
+        list.innerHTML = shown.map(function (x) { return row(x.h, x.i); }).join("");
+      }
+
+      // === Фильтры ===
+      const filterBox = document.getElementById("hwFilters");
+      filterBox.addEventListener("click", function (e) {
+        const btn = e.target.closest(".hw-filter");
+        if (!btn) return;
+        currentFilter = btn.dataset.filter;
+        filterBox.querySelectorAll(".hw-filter").forEach(function (b) {
+          b.classList.remove("bg-white", "text-neutral-900", "font-medium", "shadow-sm");
+          b.classList.add("text-neutral-500");
+        });
+        btn.classList.add("bg-white", "text-neutral-900", "font-medium", "shadow-sm");
+        btn.classList.remove("text-neutral-500");
+        render();
+      });
+
+      // === Прогресс ===
+      function renderProgress() {
+        const total = HOMEWORK.length;
+        const done = HOMEWORK.filter(function (h) { return h.status === "done"; }).length;
+        const active = HOMEWORK.filter(function (h) { return h.status === "todo" || h.status === "overdue"; }).length;
+        document.getElementById("hwSub").textContent = active > 0
+          ? "У вас " + active + " активн" + (active === 1 ? "ое задание" : (active < 5 ? "ых задания" : "ых заданий")) + ". Не откладывайте!"
+          : "Все задания выполнены — отличная работа!";
+        document.getElementById("pgDone").textContent = done;
+        document.getElementById("pgTotal").textContent = total;
+        const percent = total ? Math.round((done / total) * 100) : 0;
+        document.getElementById("pgBar").style.width = percent + "%";
+        document.getElementById("pgHint").textContent = percent === 100 ? "Все задания закрыты 🎉" : "Закрыто " + percent + "% заданий";
+      }
+
+      // === Ближайший дедлайн ===
+      function renderDeadline() {
+        const box = document.getElementById("deadlineBody");
+        const next = HOMEWORK.find(function (h) { return h.status === "todo" || h.status === "overdue"; });
+        if (!next) {
+          box.innerHTML = '<p class="text-sm text-neutral-400">Активных дедлайнов нет. Можно выдохнуть.</p>';
+          return;
+        }
+        const idx = HOMEWORK.indexOf(next);
+        const dueColor = next.status === "overdue" ? "text-red-400" : "text-lime-400";
+        box.innerHTML =
+          '<p class="text-base font-medium text-white">' + next.title + '</p>' +
+          '<p class="mt-1 text-sm text-neutral-400">' + next.subject + '</p>' +
+          '<p class="mt-3 text-2xl font-medium ' + dueColor + '">' + next.due + '</p>' +
+          '<button onclick="openHw(' + idx + ')" class="mt-5 block w-full rounded-full bg-neutral-700 py-3 text-center text-sm font-medium text-white hover:bg-neutral-600">Открыть задание</button>';
+      }
+
+      // === Окно задания ===
+      const hwModal = document.getElementById("hwModal");
+      let currentHwLink = "";
+      function openHw(i) {
+        const hw = HOMEWORK[i];
+        if (!hw) return;
+        document.getElementById("hm-title").textContent = hw.title;
+        document.getElementById("hm-badge").innerHTML = statusBadge(hw.status);
+        document.getElementById("hm-desc").textContent = hw.desc;
+        document.getElementById("hm-teacher").textContent = hw.teacher;
+        document.getElementById("hm-due").textContent = hw.due;
+        document.getElementById("hm-image").src = subjectImage(hw.subject);
+        const action = document.getElementById("hm-action");
+        if (hw.status === "todo" || hw.status === "overdue") {
+          action.textContent = "Открыть задание";
+          action.className = "mt-6 w-full rounded-full bg-black py-4 text-sm font-medium text-white transition hover:bg-neutral-800";
+        } else {
+          action.textContent = "Посмотреть работу";
+          action.className = "mt-6 w-full rounded-full bg-neutral-100 py-4 text-sm font-medium text-neutral-700 transition hover:bg-neutral-200";
+        }
+        currentHwLink = hw.link || "";
+        hwModal.classList.remove("hidden");
+        hwModal.classList.add("flex");
+      }
+      function closeHw() { hwModal.classList.add("hidden"); hwModal.classList.remove("flex"); }
+      hwModal.addEventListener("click", function (e) { if (e.target === hwModal) closeHw(); });
+      document.getElementById("hm-action").addEventListener("click", function () {
+        if (currentHwLink) window.open(currentHwLink, "_blank");
+      });
+
+      // Запуск
+      render();
+      renderProgress();
+      renderDeadline();
+    </script>
+      <!-- НИЖНЯЯ НАВИГАЦИЯ (мобильная, видна до lg) -->
+    <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white/95 backdrop-blur lg:hidden">
+      <div class="mx-auto flex max-w-[480px] items-stretch justify-around px-1 py-1.5">
+        <a href="dashboard.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-400">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5"/><path d="M6 9.5V20h12V9.5"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Главная</span>
+        </a>
+        <a href="schedule.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-400">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Расписание</span>
+        </a>
+        <a href="tutors.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-400">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><path d="M16 6a3 3 0 0 1 0 6M21 19a5 5 0 0 0-4-4.9"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Репетиторы</span>
+        </a>
+        <a href="homework.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-900">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5h6a1 1 0 0 1 1 1V6a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-.5a1 1 0 0 1 1-1z"/><path d="M8 5.5H6.2A1.7 1.7 0 0 0 4.5 7.2v11.6A1.7 1.7 0 0 0 6.2 20.5h11.6a1.7 1.7 0 0 0 1.7-1.7V7.2a1.7 1.7 0 0 0-1.7-1.7H16"/><path d="m8.5 13 2 2 4-4"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Задания</span>
+        </a>
+        <a href="payment.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-400">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Оплата</span>
+        </a>
+      </div>
+    </nav>
+  </body>
+</html>

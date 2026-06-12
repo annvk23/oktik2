@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Введите код — Онлайн-школа</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+<div class="flex min-h-screen flex-col lg:h-screen lg:flex-row">
+<!-- Левая часть -->
+<div class="flex w-full grow items-center justify-center bg-[#f2f2f5] p-4 sm:p-8 lg:w-1/2 lg:grow-0">
+<div class="w-full max-w-[520px] rounded-3xl bg-white px-6 py-10 shadow-sm sm:px-12 sm:py-14">
+<h1 class="text-center text-3xl text-neutral-900">Введите код</h1>
+<!-- Подпись: текст про SMS или ошибка (меняется из JS) -->
+<p id="subtitle" class="mt-4 text-center text-base text-neutral-400"></p>
+<!-- Четыре кружка для ввода кода -->
+<div class="mt-8 flex justify-center gap-2 sm:gap-4">
+<input maxlength="1" inputmode="numeric"
+class="otp-cell h-14 w-14 sm:h-16 sm:w-16 rounded-full border border-neutral-300 text-center text-2xl text-neutral-900 focus:border-neutral-500 focus:outline-none" />
+<input maxlength="1" inputmode="numeric"
+class="otp-cell h-14 w-14 sm:h-16 sm:w-16 rounded-full border border-neutral-300 text-center text-2xl text-neutral-900 focus:border-neutral-500 focus:outline-none" />
+<input maxlength="1" inputmode="numeric"
+class="otp-cell h-14 w-14 sm:h-16 sm:w-16 rounded-full border border-neutral-300 text-center text-2xl text-neutral-900 focus:border-neutral-500 focus:outline-none" />
+<input maxlength="1" inputmode="numeric"
+class="otp-cell h-14 w-14 sm:h-16 sm:w-16 rounded-full border border-neutral-300 text-center text-2xl text-neutral-900 focus:border-neutral-500 focus:outline-none" />
+</div>
+<!-- Таймер обратного отсчёта -->
+<p id="timer" class="mt-8 text-center text-base text-neutral-400"></p>
+<!-- Кнопка повторной отправки (сначала выключена, бледный лайм) -->
+<button id="resend" disabled
+class="mt-6 w-full cursor-not-allowed rounded-full bg-gradient-to-r from-lime-100 to-lime-200 py-5 text-base font-medium text-neutral-900 transition">
+            Отправить код повторно
+</button>
+</div>
+</div>
+<!-- Правая часть — осьминог cod.png карточкой с отступами -->
+<div class="hidden bg-[#f2f2f5] p-8 lg:block lg:w-1/2">
+<div class="relative h-full w-full overflow-hidden rounded-3xl">
+<img src="cod.png" alt="" class="h-full w-full object-cover" />
+<!-- Надпись OKTIS сверху слева -->
+<span class="absolute left-8 top-6 text-3xl font-medium text-white">OKTIQ</span>
+<!-- Облачко codsms.png с текстом поверх -->
+<div class="absolute bottom-44 left-20 w-[320px]">
+<img src="codsms.png" alt="" class="w-full" />
+<div class="absolute inset-0 flex flex-col justify-center p-6">
+<h2 class="text-2xl font-medium text-white">Проверка доступа</h2>
+<p class="mt-2 text-base leading-relaxed text-white/80">
+            Мы просто хотим убедиться, что это именно ты.
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+// === Настройки (их можно менять) ===
+const CORRECT_CODE = "1234"; // правильный код для примера
+const MAX_ATTEMPTS = 3;      // сколько ошибок разрешаем
+// === Находим элементы на странице ===
+const cells = document.querySelectorAll(".otp-cell");
+const subtitle = document.getElementById("subtitle");
+const timerEl = document.getElementById("timer");
+const resendBtn = document.getElementById("resend");
+// Берём номер из адреса (?phone=...), переданный со страницы входа.
+// Если его нет — показываем запасной.
+const params = new URLSearchParams(window.location.search);
+const phoneNumber = params.get("phone") || "+7 (999) 123-45-67";
+let attempts = 0;    // счётчик неверных попыток
+let blocked = false; // заблокирован ли ввод
+let seconds = 0;     // секунды таймера
+let timerId = null;  // ссылка на запущенный таймер
+// === Ввод кода в кружки ===
+      cells.forEach((cell, index) => {
+        cell.addEventListener("input", () => {
+// ввели символ — прыгаем на следующий кружок
+if (cell.value && index < cells.length - 1) {
+            cells[index + 1].focus();
+          }
+          checkCode();
+        });
+// Backspace на пустом кружке возвращает на предыдущий
+        cell.addEventListener("keydown", (e) => {
+if (e.key === "Backspace" && !cell.value && index > 0) {
+            cells[index - 1].focus();
+          }
+        });
+      });
+// Собираем код из всех кружков в одну строку
+function getCode() {
+let code = "";
+        cells.forEach((cell) => (code += cell.value));
+return code;
+      }
+// Проверяем код, когда заполнены все 4 кружка
+function checkCode() {
+if (blocked) return;
+const code = getCode();
+if (code.length < 4) {
+          setNormal(); // ещё не всё введено — обычный вид
+return;
+        }
+if (code === CORRECT_CODE) {
+          setSuccess();
+        } else {
+          attempts++;
+if (attempts >= MAX_ATTEMPTS) {
+            setBlocked();
+          } else {
+            setError("Неверный код. Попробуйте ещё раз");
+          }
+          clearCells();
+        }
+      }
+// === Состояния экрана ===
+function setNormal() {
+        subtitle.innerHTML =
+'Отправили SMS на номер <b class="text-neutral-900">' + phoneNumber + '</b>';
+        subtitle.className = "mt-4 text-center text-base text-neutral-400";
+        paintCells(false);
+      }
+function setError(message) {
+        subtitle.textContent = message;
+        subtitle.className = "mt-4 text-center text-base text-red-400";
+        paintCells(true);
+      }
+function setSuccess() {
+        subtitle.textContent = "Код верный! Входим...";
+        subtitle.className = "mt-4 text-center text-base text-green-600";
+        paintCells(false);
+// через 0,8 секунды переходим в личный кабинет
+        setTimeout(function () {
+          window.location.href = "account.html";
+        }, 800);
+      }
+function setBlocked() {
+        blocked = true;
+        setError("Слишком много попыток. Подождите 5 минут");
+        cells.forEach((cell) => (cell.disabled = true));
+      }
+// Перекрашиваем кружки: красные при ошибке / обычные в норме
+function paintCells(isError) {
+        cells.forEach((cell) => {
+if (isError) {
+            cell.classList.remove("border-neutral-300", "text-neutral-900");
+            cell.classList.add("border-red-400", "text-red-400");
+          } else {
+            cell.classList.add("border-neutral-300", "text-neutral-900");
+            cell.classList.remove("border-red-400", "text-red-400");
+          }
+        });
+      }
+function clearCells() {
+        cells.forEach((cell) => (cell.value = ""));
+        cells[0].focus();
+      }
+// === Таймер обратного отсчёта ===
+function startTimer() {
+        seconds = 59;
+        disableResend();
+        renderTimer();
+        timerId = setInterval(() => {
+          seconds--;
+if (seconds <= 0) {
+            clearInterval(timerId);
+            timerEl.textContent = "Код не пришёл?";
+            enableResend();
+          } else {
+            renderTimer();
+          }
+        }, 1000);
+      }
+function renderTimer() {
+        timerEl.textContent =
+"Получить новый код через 0:" + String(seconds).padStart(2, "0");
+      }
+// Активная кнопка — яркий лаймовый градиент (как на странице входа)
+function enableResend() {
+        resendBtn.disabled = false;
+        resendBtn.classList.remove("from-lime-100", "to-lime-200", "cursor-not-allowed");
+        resendBtn.classList.add("from-lime-200", "to-lime-400", "hover:from-lime-300", "hover:to-lime-500");
+      }
+// Неактивная кнопка — бледный лаймовый градиент
+function disableResend() {
+        resendBtn.disabled = true;
+        resendBtn.classList.add("from-lime-100", "to-lime-200", "cursor-not-allowed");
+        resendBtn.classList.remove("from-lime-200", "to-lime-400", "hover:from-lime-300", "hover:to-lime-500");
+      }
+// Нажатие на «Отправить код повторно» — сбрасываем всё заново
+      resendBtn.addEventListener("click", () => {
+if (resendBtn.disabled) return;
+        attempts = 0;
+        blocked = false;
+        cells.forEach((cell) => {
+          cell.disabled = false;
+          cell.value = "";
+        });
+        setNormal();
+        startTimer();
+        cells[0].focus();
+      });
+// === Запуск при открытии страницы ===
+      setNormal();
+      startTimer();
+      cells[0].focus();
+</script>
+</body>
+</html>

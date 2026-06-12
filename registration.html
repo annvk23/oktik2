@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Регистрация — Онлайн-школа</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+<div class="flex min-h-screen flex-col lg:flex-row">
+
+<!-- Левая часть — поля регистрации + договор -->
+<div class="flex w-full grow items-center justify-center bg-[#f2f2f5] p-4 sm:p-8 lg:w-1/2 lg:grow-0">
+<div class="w-full max-w-[560px] rounded-3xl bg-white px-6 py-10 shadow-sm sm:px-12 sm:py-12">
+<h1 class="text-center text-3xl font-medium text-neutral-900">Регистрация</h1>
+<p class="mt-3 text-center text-base text-neutral-400">
+            Создайте личный кабинет — это займёт минуту
+</p>
+
+<!-- Переключатель роли -->
+<div class="mt-7 grid grid-cols-2 gap-1.5 rounded-full bg-neutral-100 p-1.5">
+<button type="button" data-role="student"
+class="role-btn rounded-full bg-neutral-900 py-3 text-sm font-medium text-white shadow-sm transition">
+              Я ученик
+</button>
+<button type="button" data-role="tutor"
+class="role-btn rounded-full py-3 text-sm font-medium text-neutral-500 transition">
+              Я репетитор
+</button>
+</div>
+
+<!-- Имя -->
+<input id="name" type="text" placeholder="Имя"
+class="mt-4 w-full rounded-full border border-neutral-200 px-6 py-4 text-base text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-400 focus:outline-none" />
+
+<!-- Телефон -->
+<input id="phone" type="tel" inputmode="numeric" placeholder="+7 (___) ___-__-__"
+class="mt-3 w-full rounded-full border border-neutral-200 px-6 py-4 text-base text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-400 focus:outline-none" />
+
+<!-- Email -->
+<input id="email" type="email" placeholder="Электронная почта (необязательно)"
+class="mt-3 w-full rounded-full border border-neutral-200 px-6 py-4 text-base text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-400 focus:outline-none" />
+
+<!-- Карточка договора -->
+<div class="mt-5 flex items-center gap-4 rounded-2xl bg-neutral-100 p-4">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-neutral-500">&#128221;</div>
+<p class="text-sm leading-snug text-neutral-700">
+            Договор оказания<br />образовательных услуг<br />№ 345 от 15 октября 2023
+</p>
+<a href="contract.pdf" target="_blank"
+class="ml-auto flex items-center gap-1 whitespace-nowrap rounded-full bg-white px-5 py-3 text-sm font-medium text-neutral-900 shadow-sm transition hover:bg-neutral-50">
+            Скачать &#8595;
+</a>
+</div>
+
+<!-- Галочка согласия -->
+<label class="mt-4 flex cursor-pointer items-center gap-2">
+<input id="agree" type="checkbox" class="h-4 w-4 accent-black" />
+<span class="text-sm text-neutral-700">С тарифами и условиями договора ознакомлен</span>
+</label>
+
+<!-- Кнопка регистрации -->
+<button id="submit" disabled
+class="mt-5 w-full cursor-not-allowed rounded-full bg-gradient-to-r from-lime-100 to-lime-200 py-5 text-base font-medium text-neutral-900 transition">
+            Зарегистрироваться
+</button>
+
+<p class="mt-5 text-center text-sm text-neutral-400">
+            Уже есть аккаунт?
+<a href="index.html" class="font-medium text-neutral-900 hover:text-lime-600">Войти</a>
+</p>
+</div>
+</div>
+
+<!-- Правая часть — картинка-карточка с осьминогом -->
+<div class="hidden bg-[#f2f2f5] p-8 lg:block lg:w-1/2">
+<div class="relative h-full w-full overflow-hidden rounded-3xl">
+<!-- Картинка-фон -->
+<img src="dogovor.png" alt="Маскот школы — осьминог с пером" class="h-full w-full object-cover" />
+<!-- Логотип поверх -->
+<span class="absolute left-8 top-6 text-3xl font-medium text-white">OKTIQ</span>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+  // === Элементы ===
+  const roleBtns = document.querySelectorAll(".role-btn");
+  const name = document.getElementById("name");
+  const phone = document.getElementById("phone");
+  const agree = document.getElementById("agree");
+  const submit = document.getElementById("submit");
+
+  // === Переключатель роли (ученик / репетитор) ===
+  roleBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      roleBtns.forEach((b) => {
+        b.classList.remove("bg-neutral-900", "text-white", "shadow-sm");
+        b.classList.add("text-neutral-500");
+      });
+      btn.classList.add("bg-neutral-900", "text-white", "shadow-sm");
+      btn.classList.remove("text-neutral-500");
+    });
+  });
+
+  // === Форматирование телефона (как на странице входа) ===
+  function digitsOf(raw) {
+    let d = raw.replace(/\D/g, "");
+    if (d.length > 0 && (d[0] === "7" || d[0] === "8")) d = d.slice(1);
+    return d.slice(0, 10);
+  }
+  function formatFromDigits(d) {
+    let out = "+7";
+    out += " (" + d.slice(0, 3);
+    if (d.length >= 4) out += ") " + d.slice(3, 6);
+    if (d.length >= 7) out += "-" + d.slice(6, 8);
+    if (d.length >= 9) out += "-" + d.slice(8, 10);
+    return out;
+  }
+  function caretToEnd() {
+    const len = phone.value.length;
+    phone.setSelectionRange(len, len);
+  }
+
+  phone.addEventListener("focus", function () {
+    if (phone.value.trim() === "") phone.value = "+7 (";
+    setTimeout(caretToEnd, 0);
+  });
+  phone.addEventListener("click", caretToEnd);
+  phone.addEventListener("blur", function () {
+    if (digitsOf(phone.value).length === 0) phone.value = "";
+  });
+  phone.addEventListener("input", function () {
+    phone.value = formatFromDigits(digitsOf(phone.value));
+    validate();
+    caretToEnd();
+  });
+
+  // === Активность кнопки: имя + телефон (10 цифр) + согласие ===
+  function isReady() {
+    return (
+      name.value.trim().length > 0 &&
+      digitsOf(phone.value).length === 10 &&
+      agree.checked
+    );
+  }
+  function validate() {
+    if (isReady()) {
+      submit.disabled = false;
+      submit.classList.remove("from-lime-100", "to-lime-200", "cursor-not-allowed");
+      submit.classList.add("from-lime-200", "to-lime-400", "hover:from-lime-300", "hover:to-lime-500");
+    } else {
+      submit.disabled = true;
+      submit.classList.add("from-lime-100", "to-lime-200", "cursor-not-allowed");
+      submit.classList.remove("from-lime-200", "to-lime-400", "hover:from-lime-300", "hover:to-lime-500");
+    }
+  }
+  name.addEventListener("input", validate);
+  agree.addEventListener("change", validate);
+
+  // === Отправка: уходит код → переходим на страницу ввода кода ===
+  function goNext() {
+    if (submit.disabled) return;
+    submit.textContent = "Отправляем код…";
+    const pretty = formatFromDigits(digitsOf(phone.value));
+    setTimeout(function () {
+      window.location.href = "code.html?phone=" + encodeURIComponent(pretty);
+    }, 500);
+  }
+  submit.addEventListener("click", goNext);
+  phone.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") goNext();
+  });
+</script>
+</body>
+</html>

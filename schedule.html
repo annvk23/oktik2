@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Расписание — Онлайн-школа</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="bg-[#f2f2f5]">
+    <div class="mx-auto max-w-[1120px] px-4 pt-6 pb-28 sm:px-6 lg:pb-6">
+
+      <!-- ШАПКА -->
+      <header class="flex items-center justify-between">
+        <a href="dashboard.html" class="text-2xl font-bold tracking-tight text-neutral-900">OKTIQ</a>
+        <nav class="hidden items-center gap-1 rounded-full bg-neutral-100 p-1.5 text-sm ring-1 ring-black/5 lg:flex">
+          <a href="dashboard.html" class="flex items-center gap-2 rounded-full px-4 py-2 text-neutral-600 hover:bg-white/70">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5"/><path d="M6 9.5V20h12V9.5"/></svg>
+            Главная
+          </a>
+          <a href="schedule.html" class="flex items-center gap-2 rounded-full bg-white px-4 py-2 font-medium text-neutral-900 shadow-sm">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>
+            Расписание
+          </a>
+          <a href="tutors.html" class="flex items-center gap-2 rounded-full px-4 py-2 text-neutral-600 hover:bg-white/70">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><path d="M16 6a3 3 0 0 1 0 6M21 19a5 5 0 0 0-4-4.9"/></svg>
+            Репетиторы
+          </a>
+          <a href="homework.html" class="flex items-center gap-2 rounded-full px-4 py-2 text-neutral-600 hover:bg-white/70">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5h6a1 1 0 0 1 1 1V6a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-.5a1 1 0 0 1 1-1z"/><path d="M8 5.5H6.2A1.7 1.7 0 0 0 4.5 7.2v11.6A1.7 1.7 0 0 0 6.2 20.5h11.6a1.7 1.7 0 0 0 1.7-1.7V7.2a1.7 1.7 0 0 0-1.7-1.7H16"/><path d="m8.5 13 2 2 4-4"/></svg>
+            Домашние задания
+          </a>
+          <a href="payment.html" class="flex items-center gap-2 rounded-full px-4 py-2 text-neutral-600 hover:bg-white/70">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg>
+            Оплата
+          </a>
+        </nav>
+        <div class="flex items-center gap-3 rounded-full bg-white p-1.5 pl-3 shadow-sm">
+          <button id="openDrawer" class="flex h-8 w-8 items-center justify-center text-neutral-500 hover:text-neutral-900">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 7 2 7H4s2-2 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+          </button>
+          <a href="profile.html" class="flex items-center gap-2">
+            <div class="h-9 w-9 rounded-full bg-neutral-200"></div>
+            <span class="pr-2 text-sm font-medium text-neutral-700">Данил &#9662;</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- ЗАГОЛОВОК -->
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <h1 class="text-3xl font-medium text-neutral-900">Расписание</h1>
+          <span id="weekRange" class="rounded-full bg-white px-3 py-1.5 text-sm text-neutral-500 shadow-sm">&nbsp;</span>
+          <div class="flex items-center gap-2">
+            <button onclick="changeWeek(-1)" class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-neutral-600 shadow-sm hover:bg-neutral-100">&#8249;</button>
+            <button onclick="changeWeek(1)" class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-neutral-600 shadow-sm hover:bg-neutral-100">&#8250;</button>
+            <button onclick="goToday()" class="rounded-full bg-white px-3 py-1.5 text-xs text-neutral-600 shadow-sm hover:bg-neutral-100">Сегодня</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 rounded-full bg-white p-1 shadow-sm">
+          <button id="viewWeek" onclick="setView('week')" class="rounded-full bg-neutral-100 px-4 py-2 text-sm font-medium text-neutral-900">Неделя</button>
+          <button id="viewList" onclick="setView('list')" class="rounded-full px-4 py-2 text-sm text-neutral-500 hover:bg-neutral-100">Список</button>
+        </div>
+      </div>
+
+      <!-- ФИЛЬТРЫ -->
+      <div id="filters" class="mt-5 flex flex-wrap gap-2"></div>
+
+      <!-- КАЛЕНДАРЬ (вид Неделя) -->
+      <div id="weekView" class="mt-6 overflow-x-auto rounded-3xl bg-white p-4 shadow-sm">
+        <div class="min-w-[900px]">
+          <div id="dayHeaders" class="grid grid-cols-[64px_repeat(7,1fr)] border-b border-neutral-100"></div>
+          <div class="grid grid-cols-[64px_repeat(7,1fr)]">
+            <div id="hoursCol" class="flex flex-col"></div>
+            <div id="dayCols" class="contents"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- СПИСОК (вид Список) -->
+      <div id="listView" class="mt-6 hidden"></div>
+    </div>
+
+    <!-- ОКНО 1: ДЕТАЛИ УРОКА -->
+    <div id="lessonModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/40 p-4">
+      <div class="w-full max-w-[420px] rounded-3xl bg-white p-6 shadow-xl">
+        <div class="flex items-start gap-3">
+          <img id="m-image" src="math.png" alt="" class="h-12 w-12 shrink-0 rounded-2xl bg-neutral-100 object-contain p-1" />
+          <div class="flex-1">
+            <h2 id="m-subject" class="text-xl font-medium text-neutral-900">Математика</h2>
+            <span id="m-status" class="mt-1 inline-block rounded-full bg-neutral-100 px-2 py-0.5 text-xs text-neutral-600">Предстоит</span>
+          </div>
+          <button onclick="closeLesson()" class="flex h-8 w-8 items-center justify-center rounded-full text-neutral-500 hover:bg-neutral-100">&#10005;</button>
+        </div>
+        <div class="mt-5 space-y-4">
+          <div class="flex gap-3">
+            <svg class="mt-0.5 h-4 w-4 shrink-0 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M14 3.5V8h4M8.5 13h7M8.5 16.5h5"/></svg>
+            <div><p class="text-xs text-neutral-400">Тема урока</p><p id="m-topic" class="text-sm font-medium text-neutral-900"></p></div>
+          </div>
+          <div class="flex gap-3">
+            <svg class="mt-0.5 h-4 w-4 shrink-0 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+            <div><p class="text-xs text-neutral-400">Преподаватель</p><p id="m-teacher" class="text-sm font-medium text-neutral-900"></p></div>
+          </div>
+          <div class="flex gap-3">
+            <svg class="mt-0.5 h-4 w-4 shrink-0 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>
+            <div><p class="text-xs text-neutral-400">Дата и время</p><p class="text-sm font-medium text-neutral-900"><span id="m-date"></span> &#183; <span id="m-time"></span></p></div>
+          </div>
+        </div>
+        <div class="mt-5">
+          <p class="mb-2 text-xs font-medium text-neutral-500">Домашнее задание</p>
+          <div id="hw-box"></div>
+        </div>
+        <div class="mt-5 space-y-3">
+          <button class="w-full rounded-full bg-black py-4 text-sm font-medium text-white hover:bg-neutral-800">Подключиться</button>
+          <div id="m-note" class="hidden flex gap-2 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-700">
+            <span>&#8618;</span><span>Урок уже перенесён. Отмена и повторный перенос недоступны.</span>
+          </div>
+          <div class="flex gap-3">
+            <button id="rescheduleBtn" onclick="openReschedule()" class="flex-1 rounded-full border border-neutral-300 py-3 text-sm font-medium text-neutral-900 transition hover:bg-neutral-100">Перенести</button>
+            <button id="cancelBtn" onclick="openCancel()" class="flex-1 rounded-full border border-neutral-300 py-3 text-sm font-medium text-red-500 transition hover:bg-red-50">Отменить</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ОКНО 2: ОТМЕНА -->
+    <div id="cancelModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 p-4">
+      <div class="w-full max-w-[400px] rounded-3xl bg-white p-6 text-center shadow-xl">
+        <img id="c-image" src="math.png" alt="" class="mx-auto h-16 w-16 rounded-2xl bg-neutral-100 object-contain p-1" />
+        <h2 class="mt-4 text-xl font-medium text-neutral-900">Отменить урок?</h2>
+        <p id="c-topic" class="mt-1 text-sm text-neutral-500"></p>
+        <p id="c-time" class="text-sm text-neutral-500"></p>
+        <div class="mt-4 rounded-2xl border border-neutral-200 p-3 text-left">
+          <p class="text-xs text-neutral-500">Отмена менее чем за 24 часа до урока — урок будет списан с баланса. Возможно, удобнее перенести.</p>
+        </div>
+        <div class="mt-5 space-y-3">
+          <button onclick="rescheduleFromCancel()" class="w-full rounded-full bg-gradient-to-r from-lime-300 to-lime-500 py-4 text-sm font-medium text-neutral-900 transition hover:from-lime-400 hover:to-lime-600">Перенести вместо отмены</button>
+          <div class="flex gap-3">
+            <button onclick="closeCancel()" class="flex-1 rounded-full border border-neutral-300 py-4 text-sm font-medium text-neutral-900 hover:bg-neutral-100">Не отменять</button>
+            <button onclick="confirmCancel()" class="flex-1 rounded-full border border-neutral-200 py-4 text-sm font-medium text-red-500 transition hover:bg-red-50">Отменить урок</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ОКНО 3: ПЕРЕНОС -->
+    <div id="rescheduleModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/40 p-4">
+      <div class="w-full max-w-[440px] rounded-3xl bg-white p-6 shadow-xl">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-medium text-neutral-900">Перенести урок</h2>
+          <button onclick="closeReschedule()" class="flex h-8 w-8 items-center justify-center rounded-full text-neutral-500 hover:bg-neutral-100">&#10005;</button>
+        </div>
+        <p id="r-info" class="mt-1 text-sm text-neutral-400"></p>
+
+        <!-- Предупреждение -->
+        <div class="mt-4 flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-3">
+          <span class="text-amber-500">&#9888;</span>
+          <p class="text-xs leading-relaxed text-amber-700">После переноса <b>отменить этот урок будет нельзя</b>. Перенос доступен один раз.</p>
+        </div>
+
+        <p class="mt-5 text-xs font-medium text-neutral-500">День (в пределах недели)</p>
+        <div id="r-days" class="mt-2 grid grid-cols-7 gap-1.5"></div>
+
+        <p class="mt-4 text-xs font-medium text-neutral-500">Свободное время</p>
+        <div id="r-slots" class="mt-2 grid grid-cols-3 gap-2"></div>
+        <p class="mt-3 text-[11px] leading-relaxed text-neutral-400">Доступны свободные окна выбранного дня этой недели. В будущем здесь будут реальные свободные окна репетитора из его расписания.</p>
+
+        <div class="mt-6 flex gap-3">
+          <button onclick="closeReschedule()" class="flex-1 rounded-full border border-neutral-300 py-3.5 text-sm font-medium text-neutral-900 hover:bg-neutral-100">Отмена</button>
+          <button id="r-confirm" onclick="confirmReschedule()" disabled class="flex-1 cursor-not-allowed rounded-full bg-neutral-200 py-3.5 text-sm font-medium text-neutral-400">Перенести</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ОКНО 4: ЗАПИСЬ НА УРОК -->
+    <div id="bookingModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/40 p-4">
+      <div class="w-full max-w-[400px] rounded-3xl bg-white p-6 text-center shadow-xl">
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-lime-100 text-lime-600">
+          <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <h2 class="mt-4 text-xl font-medium text-neutral-900">Записаться на урок</h2>
+        <p id="b-when" class="mt-1 text-sm text-neutral-500"></p>
+        <div class="mt-4 rounded-2xl border border-neutral-200 p-3 text-left">
+          <p class="text-xs leading-relaxed text-neutral-500">Запись на свободное время оформляется через репетитора — он подтвердит слот. Также можно написать администратору.</p>
+        </div>
+        <div class="mt-5 space-y-3">
+          <a href="tutors.html" class="block w-full rounded-full bg-black py-4 text-sm font-medium text-white transition hover:bg-neutral-800">Выбрать репетитора</a>
+          <button onclick="closeBooking()" class="w-full rounded-full border border-neutral-300 py-4 text-sm font-medium text-neutral-900 hover:bg-neutral-100">Закрыть</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ПАНЕЛЬ УВЕДОМЛЕНИЙ -->
+    <div id="drawer" class="pointer-events-none fixed inset-0 z-50 opacity-0 transition-opacity duration-300">
+      <div id="overlay" class="absolute inset-0 bg-black/30"></div>
+      <aside id="panel" class="absolute right-0 top-0 flex h-full w-full max-w-[420px] translate-x-full flex-col bg-white shadow-xl transition-transform duration-300">
+        <div class="flex items-center justify-between border-b border-neutral-100 px-6 py-5">
+          <div class="flex items-center gap-2">
+            <span class="text-xl text-neutral-400">&#128276;</span>
+            <h2 class="text-xl font-medium text-neutral-900">Уведомления</h2>
+          </div>
+          <button id="closeDrawer" class="flex h-9 w-9 items-center justify-center rounded-full text-neutral-500 hover:bg-neutral-100">&#10005;</button>
+        </div>
+        <div class="flex-1 overflow-y-auto px-6 py-5">
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-neutral-400">Сегодня</span>
+            <a href="#" class="text-sm font-medium text-neutral-900 hover:text-neutral-600">Прочитать все</a>
+          </div>
+          <div class="mt-3 flex flex-col gap-3">
+            <div class="flex items-center gap-3 rounded-2xl border border-neutral-200 p-3">
+              <div class="h-10 w-10 shrink-0 rounded-full bg-neutral-200"></div>
+              <div><p class="text-sm text-neutral-900">Урок по математике через 2 часа</p><p class="text-xs text-neutral-400">13:00</p></div>
+            </div>
+            <div class="flex items-center gap-3 rounded-2xl border border-neutral-200 p-3">
+              <div class="h-10 w-10 shrink-0 rounded-full bg-neutral-200"></div>
+              <div><p class="text-sm text-neutral-900">Новое ДЗ по математике</p><p class="text-xs text-neutral-400">Вчера</p></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Общий список уроков и функции -->
+    <script src="lessons.js"></script>
+    <script src="homework.js"></script>
+    <script>
+      const HOUR_START = 9;
+      const HOUR_END = 20;
+      const ROW_H = 80;
+      let currentMonday = mondayOf(new Date());
+
+      // Перенесённые занятия этой сессии: ключ урока -> { start, end } (новое время)
+      let rescheduled = {};
+      // Отрисованные занятия текущей недели (для окон по индексу)
+      let RENDERED = [];
+      let currentOcc = null;
+      let currentIndex = -1;
+      let selectedSlot = null;
+      let rsDay = 0; // выбранный день недели в окне переноса
+
+      function subjectImage(subject) {
+        const s = (subject || "").toLowerCase();
+        if (s.indexOf("матем") !== -1) return "math.png";
+        if (s.indexOf("информ") !== -1) return "info.png";
+        return "math.png";
+      }
+
+      function isCurrentWeek() { return sameDay(currentMonday, mondayOf(new Date())); }
+
+      // Эффективное время урока (перенесённое или исходное)
+      function effTimes(occ) {
+        const r = rescheduled[occ.key];
+        return r ? { start: r.start, end: r.end } : { start: occ.origStart, end: occ.origEnd };
+      }
+      // Эффективный день урока (после переноса — новый, иначе исходный)
+      function effDay(occ) {
+        const r = rescheduled[occ.key];
+        return (r && typeof r.dayIndex === "number") ? r.dayIndex : occ.dayIndex;
+      }
+      // Подпись дня (день недели + дата) для текущей недели
+      function dayLabel(i) {
+        const d = addDays(currentMonday, i);
+        return WD_FULL[i] + ", " + d.getDate() + " " + MONTHS_GEN[d.getMonth()];
+      }
+
+      // Фильтры по предметам — из реальных уроков
+      let activeSubject = "all";
+      function buildFilters() {
+        const subjects = [];
+        (typeof LESSONS !== "undefined" && LESSONS ? LESSONS : []).forEach(function (l) {
+          if (l.subject && subjects.indexOf(l.subject) === -1) subjects.push(l.subject);
+        });
+        let html = '<button onclick="filterSubject(\'all\', this)" class="filter-btn rounded-full bg-black px-4 py-2 text-sm font-medium text-lime-400">Все</button>';
+        subjects.forEach(function (s) {
+          html += '<button onclick="filterSubject(\'' + s + '\', this)" class="filter-btn rounded-full bg-white px-4 py-2 text-sm text-neutral-600 shadow-sm hover:bg-neutral-100">' + s + '</button>';
+        });
+        document.getElementById("filters").innerHTML = html;
+      }
+
+      // Собираем занятия текущей недели в плоский список (с индексами)
+      function buildRendered(showLessons, monday) {
+        RENDERED = [];
+        if (!showLessons) return;
+        for (let i = 0; i < 7; i++) {
+          const d = addDays(monday, i);
+          const dateLabel = WD_FULL[i] + ", " + d.getDate() + " " + MONTHS_GEN[d.getMonth()];
+          lessonsForDay(i).forEach(function (l) {
+            RENDERED.push({
+              subject: l.subject, topic: l.topic, teacher: l.teacher, short: l.short,
+              dayIndex: i, dateLabel: dateLabel, origStart: l.start, origEnd: l.end,
+              key: l.subject + "|" + dateLabel + "|" + l.start
+            });
+          });
+        }
+      }
+
+      function render() {
+        const today = new Date();
+        const showLessons = isCurrentWeek();
+        const monday = currentMonday;
+        const sunday = addDays(monday, 6);
+        document.getElementById("weekRange").textContent =
+          monday.getDate() + " " + MONTHS_GEN[monday.getMonth()] + " — " +
+          sunday.getDate() + " " + MONTHS_GEN[sunday.getMonth()] + " " + sunday.getFullYear();
+
+        buildRendered(showLessons, monday);
+
+        const dayCounts = [0, 0, 0, 0, 0, 0, 0];
+        if (showLessons) RENDERED.forEach(function (o) { dayCounts[effDay(o)]++; });
+
+        // Шапка дней
+        let h = '<div></div>';
+        for (let i = 0; i < 7; i++) {
+          const d = addDays(monday, i);
+          const isToday = sameDay(d, today);
+          const count = dayCounts[i];
+          const countText = count === 0 ? "—" : count + " " + lessonWord(count);
+          const dateClass = isToday
+            ? 'mx-auto flex h-7 w-7 items-center justify-center rounded-full bg-lime-400 text-lg font-medium text-neutral-900'
+            : 'text-lg font-medium text-neutral-900';
+          h += '<div class="py-3 text-center">' +
+                 '<p class="text-xs text-neutral-400">' + WD_SHORT[i] + '</p>' +
+                 '<p class="' + dateClass + '">' + d.getDate() + '</p>' +
+                 '<p class="text-xs text-neutral-400">' + countText + '</p>' +
+               '</div>';
+        }
+        document.getElementById("dayHeaders").innerHTML = h;
+
+        // Колонка часов
+        let hc = '';
+        for (let hour = HOUR_START; hour <= HOUR_END; hour++) {
+          hc += '<div class="h-20 pr-2 pt-1 text-right text-xs text-neutral-400">' + fmtTime(hour) + '</div>';
+        }
+        document.getElementById("hoursCol").innerHTML = hc;
+
+        // Колонки дней
+        let cols = '';
+        const totalRows = HOUR_END - HOUR_START + 1;
+        for (let i = 0; i < 7; i++) {
+          const d = addDays(monday, i);
+          const isToday = sameDay(d, today);
+          let cell = '<div class="day-col relative border-l border-neutral-100 ' + (isToday ? 'bg-lime-50' : '') + '" data-day="' + i + '">';
+          for (let r = 0; r < totalRows; r++) {
+            const slotHour = HOUR_START + r;
+            const slotBorder = (r < totalRows - 1) ? ' border-b border-neutral-100' : '';
+            cell += '<button type="button" onclick="openBooking(' + i + ',' + slotHour + ')" ' +
+                      'class="slot group flex h-20 w-full items-center justify-center' + slotBorder + ' transition hover:bg-neutral-50">' +
+                      '<span class="pointer-events-none text-xs font-medium text-neutral-300 opacity-0 transition group-hover:opacity-100">+ Записаться</span>' +
+                    '</button>';
+          }
+          if (showLessons) {
+            RENDERED.forEach(function (occ, idx) {
+              if (effDay(occ) !== i) return;
+              const t = effTimes(occ);
+              const top = (t.start - HOUR_START) * ROW_H + 4;
+              const height = (t.end - t.start) * ROW_H - 8;
+              const c = COLORS[occ.subject];
+              const timeStr = fmtTime(t.start) + " — " + fmtTime(t.end);
+              const resched = !!rescheduled[occ.key];
+              cell += '<button data-subject="' + occ.subject + '" onclick="openLesson(' + idx + ')" ' +
+                'class="lesson absolute left-1 right-1 rounded-xl border ' + c.border + ' ' + c.bg + ' p-2 text-left transition ' + c.hover + '" ' +
+                'style="top:' + top + 'px;height:' + height + 'px;">' +
+                '<p class="text-xs font-medium ' + c.text + '">&#8226; ' + occ.subject + '</p>' +
+                '<p class="text-[11px] text-neutral-400">' + timeStr + '</p>' +
+                (resched
+                  ? '<p class="text-[10px] font-medium text-amber-600">&#8618; перенесён</p>'
+                  : '<p class="text-[11px] text-neutral-400">' + occ.short + '</p>') +
+                '</button>';
+            });
+            if (isToday) {
+              const nowPos = (today.getHours() + today.getMinutes() / 60 - HOUR_START) * ROW_H;
+              if (nowPos >= 0 && nowPos <= totalRows * ROW_H) {
+                cell += '<div class="pointer-events-none absolute left-0 right-0 z-20" style="top:' + nowPos + 'px;">' +
+                          '<div class="relative h-0.5 bg-lime-500"><span class="absolute -left-1 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-lime-500"></span></div>' +
+                        '</div>';
+              }
+            }
+          }
+          cell += '</div>';
+          cols += cell;
+        }
+        document.getElementById("dayCols").innerHTML = cols;
+        renderList(showLessons);
+        applyFilter();
+      }
+
+      function renderList(showLessons) {
+        const listView = document.getElementById("listView");
+        if (!showLessons) {
+          listView.innerHTML = '<div class="rounded-3xl bg-white p-10 text-center text-sm text-neutral-400 shadow-sm">На этой неделе уроков нет</div>';
+          return;
+        }
+        let html = '';
+        for (let i = 0; i < 7; i++) {
+          const dayItems = [];
+          RENDERED.forEach(function (occ, idx) { if (effDay(occ) === i) dayItems.push({ occ: occ, idx: idx }); });
+          if (dayItems.length === 0) continue;
+          dayItems.sort(function (a, b) { return effTimes(a.occ).start - effTimes(b.occ).start; });
+          const dateLabel = dayLabel(i);
+          const n = dayItems.length;
+          html += '<div class="mb-6">' +
+            '<div class="flex items-center gap-3 px-2">' +
+              '<span class="text-sm text-neutral-400">' + dateLabel + '</span>' +
+              '<span class="h-px flex-1 bg-neutral-200"></span>' +
+              '<span class="text-sm text-neutral-400">' + n + ' ' + lessonWord(n) + '</span>' +
+            '</div>' +
+            '<div class="mt-3 flex flex-col gap-3">';
+          dayItems.forEach(function (it) {
+            const occ = it.occ;
+            const t = effTimes(occ);
+            const resched = !!rescheduled[occ.key];
+            html += '<div data-subject="' + occ.subject + '" class="list-lesson flex items-center gap-4 rounded-3xl bg-white p-4 shadow-sm">' +
+              '<button onclick="openLesson(' + it.idx + ')" class="flex flex-1 items-center gap-4 text-left">' +
+                '<div class="w-24 shrink-0 text-center">' +
+                  '<span class="text-2xl font-medium text-neutral-900">' + fmtTime(t.start) + '</span>' +
+                  '<span class="block text-sm text-neutral-400">' + fmtTime(t.end) + '</span>' +
+                '</div>' +
+                '<span class="h-12 w-px bg-neutral-200"></span>' +
+                '<div class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-neutral-100"><img src="' + subjectImage(occ.subject) + '" alt="" class="h-11 w-auto object-contain" /></div>' +
+                '<div class="flex-1">' +
+                  '<div class="flex items-center gap-2"><p class="text-lg font-medium text-neutral-900">' + occ.subject + '</p>' +
+                    (resched ? '<span class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700">Перенесён</span>' : '') + '</div>' +
+                  '<p class="text-sm text-neutral-500">' + occ.topic + '</p>' +
+                  '<p class="mt-1 flex items-center gap-1.5 text-xs text-neutral-400"><svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg>' + occ.short + '</p>' +
+                '</div>' +
+              '</button>' +
+              '<button onclick="openLesson(' + it.idx + ')" class="rounded-full bg-black px-10 py-4 text-sm font-medium text-white hover:bg-neutral-800">Подробнее</button>' +
+            '</div>';
+          });
+          html += '</div></div>';
+        }
+        listView.innerHTML = html;
+      }
+
+      function changeWeek(delta) { currentMonday = addDays(currentMonday, delta * 7); render(); }
+      function goToday() { currentMonday = mondayOf(new Date()); render(); }
+
+      function setView(view) {
+        const weekView = document.getElementById("weekView");
+        const listView = document.getElementById("listView");
+        const viewWeekBtn = document.getElementById("viewWeek");
+        const viewListBtn = document.getElementById("viewList");
+        const activeCls = ["bg-neutral-100", "font-medium", "text-neutral-900"];
+        const idleCls = ["text-neutral-500", "hover:bg-neutral-100"];
+        if (view === "week") {
+          weekView.classList.remove("hidden");
+          listView.classList.add("hidden");
+          viewWeekBtn.classList.add.apply(viewWeekBtn.classList, activeCls);
+          viewWeekBtn.classList.remove.apply(viewWeekBtn.classList, idleCls);
+          viewListBtn.classList.remove.apply(viewListBtn.classList, activeCls);
+          viewListBtn.classList.add.apply(viewListBtn.classList, idleCls);
+        } else {
+          weekView.classList.add("hidden");
+          listView.classList.remove("hidden");
+          viewListBtn.classList.add.apply(viewListBtn.classList, activeCls);
+          viewListBtn.classList.remove.apply(viewListBtn.classList, idleCls);
+          viewWeekBtn.classList.remove.apply(viewWeekBtn.classList, activeCls);
+          viewWeekBtn.classList.add.apply(viewWeekBtn.classList, idleCls);
+        }
+      }
+
+      function filterSubject(subject, btn) {
+        activeSubject = subject;
+        document.querySelectorAll(".filter-btn").forEach(function (b) {
+          b.classList.remove("bg-black", "font-medium", "text-lime-400");
+          b.classList.add("bg-white", "text-neutral-600", "shadow-sm");
+        });
+        btn.classList.remove("bg-white", "text-neutral-600", "shadow-sm");
+        btn.classList.add("bg-black", "font-medium", "text-lime-400");
+        applyFilter();
+      }
+      function applyFilter() {
+        document.querySelectorAll(".lesson, .list-lesson").forEach(function (lesson) {
+          const isMatch = activeSubject === "all" || lesson.dataset.subject === activeSubject;
+          if (isMatch) { lesson.classList.remove("opacity-30"); }
+          else { lesson.classList.add("opacity-30"); }
+        });
+      }
+
+      // === Окно урока ===
+      const lessonModal = document.getElementById("lessonModal");
+      const cancelModal = document.getElementById("cancelModal");
+      const rescheduleModal = document.getElementById("rescheduleModal");
+
+      function openLesson(index) {
+        const occ = RENDERED[index];
+        if (!occ) return;
+        currentIndex = index;
+        currentOcc = occ;
+        const t = effTimes(occ);
+        const timeStr = fmtTime(t.start) + " — " + fmtTime(t.end);
+        const isResched = !!rescheduled[occ.key];
+        const dl = dayLabel(effDay(occ));
+
+        document.getElementById("m-subject").textContent = occ.subject;
+        document.getElementById("m-topic").textContent = occ.topic;
+        document.getElementById("m-teacher").textContent = occ.teacher;
+        document.getElementById("m-date").textContent = dl;
+        document.getElementById("m-time").textContent = timeStr;
+        document.getElementById("m-image").src = subjectImage(occ.subject);
+
+        const status = document.getElementById("m-status");
+        if (isResched) {
+          status.textContent = "Перенесён";
+          status.className = "mt-1 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700";
+        } else {
+          status.textContent = "Предстоит";
+          status.className = "mt-1 inline-block rounded-full bg-neutral-100 px-2 py-0.5 text-xs text-neutral-600";
+        }
+
+        const note = document.getElementById("m-note");
+        const cancelBtn = document.getElementById("cancelBtn");
+        const rescheduleBtn = document.getElementById("rescheduleBtn");
+        if (isResched) {
+          note.classList.remove("hidden");
+          note.classList.add("flex");
+          cancelBtn.disabled = true;
+          cancelBtn.className = "flex-1 cursor-not-allowed rounded-full border border-neutral-200 py-3 text-sm font-medium text-neutral-300";
+          rescheduleBtn.disabled = true;
+          rescheduleBtn.className = "flex-1 cursor-not-allowed rounded-full border border-neutral-200 py-3 text-sm font-medium text-neutral-300";
+        } else {
+          note.classList.add("hidden");
+          note.classList.remove("flex");
+          cancelBtn.disabled = false;
+          cancelBtn.className = "flex-1 rounded-full border border-neutral-300 py-3 text-sm font-medium text-red-500 transition hover:bg-red-50";
+          rescheduleBtn.disabled = false;
+          rescheduleBtn.className = "flex-1 rounded-full border border-neutral-300 py-3 text-sm font-medium text-neutral-900 transition hover:bg-neutral-100";
+        }
+
+        // данные для окна отмены
+        document.getElementById("c-topic").textContent = occ.topic;
+        document.getElementById("c-time").textContent = dl + ", " + timeStr;
+        document.getElementById("c-image").src = subjectImage(occ.subject);
+
+        // Домашнее задание по предмету этого урока
+        renderHwBox(occ.subject);
+
+        lessonModal.classList.remove("hidden");
+        lessonModal.classList.add("flex");
+      }
+      function closeLesson() { lessonModal.classList.add("hidden"); lessonModal.classList.remove("flex"); }
+
+      // === Окно отмены ===
+      function openCancel() {
+        if (!currentOcc || rescheduled[currentOcc.key]) return; // после переноса отмена недоступна
+        cancelModal.classList.remove("hidden");
+        cancelModal.classList.add("flex");
+      }
+      function closeCancel() { cancelModal.classList.add("hidden"); cancelModal.classList.remove("flex"); }
+      function confirmCancel() { closeCancel(); closeLesson(); alert("Урок отменён"); }
+
+      // === Окно переноса ===
+      // Свободные окна (часы дня без занятий) — задел под расписание репетитора
+      function freeSlots(dayIndex, occ) {
+        const occupied = {};
+        RENDERED.forEach(function (o) {
+          if (effDay(o) !== dayIndex) return;
+          if (o.key === occ.key) return; // сам урок не занимает окно
+          const t = effTimes(o);
+          for (let hh = t.start; hh < t.end; hh++) occupied[hh] = true;
+        });
+        const cur = effTimes(occ);
+        const curDay = effDay(occ);
+        const slots = [];
+        for (let hh = HOUR_START; hh < HOUR_END; hh++) {
+          if (occupied[hh]) continue;
+          if (dayIndex === curDay && hh === cur.start) continue; // текущее время того же дня пропускаем
+          slots.push({ start: hh, end: hh + 1 });
+        }
+        return slots;
+      }
+
+      function disableRConfirm() {
+        const conf = document.getElementById("r-confirm");
+        conf.disabled = true;
+        conf.className = "flex-1 cursor-not-allowed rounded-full bg-neutral-200 py-3.5 text-sm font-medium text-neutral-400";
+      }
+      function renderRescheduleDays() {
+        let html = "";
+        for (let i = 0; i < 7; i++) {
+          const d = addDays(currentMonday, i);
+          const active = (i === rsDay);
+          const cls = active ? "border-neutral-900 bg-neutral-900 text-white" : "border-neutral-200 text-neutral-700 hover:border-neutral-400";
+          html += '<button type="button" onclick="selectRsDay(' + i + ')" class="rs-day flex flex-col items-center rounded-xl border py-2 transition ' + cls + '">' +
+                    '<span class="text-[10px] ' + (active ? 'text-white/70' : 'text-neutral-400') + '">' + WD_SHORT[i] + '</span>' +
+                    '<span class="text-sm font-medium">' + d.getDate() + '</span>' +
+                  '</button>';
+        }
+        document.getElementById("r-days").innerHTML = html;
+      }
+      function renderRescheduleSlots() {
+        const slots = freeSlots(rsDay, currentOcc);
+        const box = document.getElementById("r-slots");
+        if (slots.length === 0) {
+          box.innerHTML = '<p class="col-span-3 rounded-xl bg-neutral-50 p-4 text-center text-sm text-neutral-400">В этот день нет свободных окон</p>';
+        } else {
+          box.innerHTML = slots.map(function (s) {
+            return '<button type="button" data-start="' + s.start + '" data-end="' + s.end + '" onclick="selectSlot(this)" ' +
+              'class="r-slot rounded-xl border border-neutral-200 px-3 py-2.5 text-sm font-medium text-neutral-700 transition hover:border-neutral-400">' +
+              fmtTime(s.start) + ' — ' + fmtTime(s.end) + '</button>';
+          }).join("");
+        }
+      }
+      function selectRsDay(i) {
+        rsDay = i;
+        selectedSlot = null;
+        renderRescheduleDays();
+        renderRescheduleSlots();
+        disableRConfirm();
+      }
+      function openReschedule() {
+        if (!currentOcc || rescheduled[currentOcc.key]) return;
+        document.getElementById("r-info").textContent = currentOcc.subject + " · в пределах этой недели";
+        rsDay = effDay(currentOcc);
+        selectedSlot = null;
+        renderRescheduleDays();
+        renderRescheduleSlots();
+        disableRConfirm();
+        rescheduleModal.classList.remove("hidden");
+        rescheduleModal.classList.add("flex");
+      }
+      function selectSlot(btn) {
+        selectedSlot = { start: +btn.dataset.start, end: +btn.dataset.end };
+        document.querySelectorAll(".r-slot").forEach(function (b) {
+          b.classList.remove("border-neutral-900", "bg-neutral-900", "text-white");
+          b.classList.add("border-neutral-200", "text-neutral-700");
+        });
+        btn.classList.add("border-neutral-900", "bg-neutral-900", "text-white");
+        btn.classList.remove("border-neutral-200", "text-neutral-700");
+        const conf = document.getElementById("r-confirm");
+        conf.disabled = false;
+        conf.className = "flex-1 rounded-full bg-gradient-to-r from-lime-300 to-lime-500 py-3.5 text-sm font-medium text-neutral-900 transition hover:from-lime-400 hover:to-lime-600";
+      }
+      function closeReschedule() { rescheduleModal.classList.add("hidden"); rescheduleModal.classList.remove("flex"); }
+      function confirmReschedule() {
+        if (!selectedSlot || !currentOcc) return;
+        rescheduled[currentOcc.key] = { dayIndex: rsDay, start: selectedSlot.start, end: selectedSlot.end };
+        closeReschedule();
+        render();                 // календарь перерисуется — урок переедет на новое время
+        openLesson(currentIndex); // обновим окно урока: новое время + отмена недоступна
+      }
+
+      lessonModal.addEventListener("click", function (e) { if (e.target === lessonModal) closeLesson(); });
+      cancelModal.addEventListener("click", function (e) { if (e.target === cancelModal) closeCancel(); });
+      rescheduleModal.addEventListener("click", function (e) { if (e.target === rescheduleModal) closeReschedule(); });
+
+      // === Панель уведомлений ===
+      const drawer = document.getElementById("drawer");
+      const panel = document.getElementById("panel");
+      const openBtn = document.getElementById("openDrawer");
+      const closeBtn = document.getElementById("closeDrawer");
+      const overlay = document.getElementById("overlay");
+      function openDrawer() { drawer.classList.remove("opacity-0", "pointer-events-none"); panel.classList.remove("translate-x-full"); }
+      function closeDrawer() { drawer.classList.add("opacity-0", "pointer-events-none"); panel.classList.add("translate-x-full"); }
+      openBtn.addEventListener("click", openDrawer);
+      closeBtn.addEventListener("click", closeDrawer);
+      overlay.addEventListener("click", closeDrawer);
+
+      // === Связка урока с домашними заданиями ===
+      function homeworkForSubject(subject) {
+        const hw = (typeof HOMEWORK !== "undefined" && HOMEWORK) ? HOMEWORK : [];
+        const s = (subject || "").toLowerCase();
+        const list = hw.filter(function (h) { return (h.subject || "").toLowerCase() === s; });
+        const active = list.filter(function (h) { return h.status === "todo" || h.status === "overdue"; });
+        return { list: list, pick: active[0] || list[0] || null, activeCount: active.length };
+      }
+      function renderHwBox(subject) {
+        const box = document.getElementById("hw-box");
+        const info = homeworkForSubject(subject);
+        if (!info.pick) {
+          box.innerHTML = '<div class="rounded-2xl bg-neutral-50 p-3 text-center text-xs text-neutral-400">По этому предмету заданий нет</div>';
+          return;
+        }
+        const h = info.pick;
+        const labels = { todo: "К выполнению", overdue: "Просрочено", review: "На проверке", done: "Выполнено" };
+        const meta = (labels[h.status] || "") + " · срок: " + h.due;
+        const metaColor = h.status === "overdue" ? "text-red-500" : "text-neutral-400";
+        const extra = info.activeCount > 1 ? ' <span class="font-normal text-neutral-400">+ ещё ' + (info.activeCount - 1) + '</span>' : '';
+        box.innerHTML =
+          '<a href="homework.html" class="flex items-center gap-3 rounded-2xl bg-neutral-50 p-3 transition hover:bg-neutral-100">' +
+            '<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-neutral-500">' +
+              '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5h6a1 1 0 0 1 1 1V6a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-.5a1 1 0 0 1 1-1z"/><path d="M8 5.5H6.2A1.7 1.7 0 0 0 4.5 7.2v11.6A1.7 1.7 0 0 0 6.2 20.5h11.6a1.7 1.7 0 0 0 1.7-1.7V7.2a1.7 1.7 0 0 0-1.7-1.7H16"/><path d="m8.5 13 2 2 4-4"/></svg>' +
+            '</div>' +
+            '<div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-neutral-900">' + h.title + extra + '</p><p class="text-xs ' + metaColor + '">' + meta + '</p></div>' +
+            '<span class="text-neutral-300">&#8250;</span>' +
+          '</a>';
+      }
+
+      // Перенос из окна отмены
+      function rescheduleFromCancel() { closeCancel(); openReschedule(); }
+
+      // === Окно записи на урок (клик по пустому слоту) ===
+      const bookingModal = document.getElementById("bookingModal");
+      function openBooking(dayIndex, hour) {
+        const d = addDays(currentMonday, dayIndex);
+        const dateLabel = WD_FULL[dayIndex] + ", " + d.getDate() + " " + MONTHS_GEN[d.getMonth()];
+        document.getElementById("b-when").textContent = dateLabel + " · " + fmtTime(hour) + " — " + fmtTime(hour + 1);
+        bookingModal.classList.remove("hidden");
+        bookingModal.classList.add("flex");
+      }
+      function closeBooking() { bookingModal.classList.add("hidden"); bookingModal.classList.remove("flex"); }
+      bookingModal.addEventListener("click", function (e) { if (e.target === bookingModal) closeBooking(); });
+
+      buildFilters();
+      render();
+    </script>
+      <!-- НИЖНЯЯ НАВИГАЦИЯ (мобильная, видна до lg) -->
+    <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white/95 backdrop-blur lg:hidden">
+      <div class="mx-auto flex max-w-[480px] items-stretch justify-around px-1 py-1.5">
+        <a href="dashboard.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-400">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5"/><path d="M6 9.5V20h12V9.5"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Главная</span>
+        </a>
+        <a href="schedule.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-900">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Расписание</span>
+        </a>
+        <a href="tutors.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-400">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><path d="M16 6a3 3 0 0 1 0 6M21 19a5 5 0 0 0-4-4.9"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Репетиторы</span>
+        </a>
+        <a href="homework.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-400">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5h6a1 1 0 0 1 1 1V6a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-.5a1 1 0 0 1 1-1z"/><path d="M8 5.5H6.2A1.7 1.7 0 0 0 4.5 7.2v11.6A1.7 1.7 0 0 0 6.2 20.5h11.6a1.7 1.7 0 0 0 1.7-1.7V7.2a1.7 1.7 0 0 0-1.7-1.7H16"/><path d="m8.5 13 2 2 4-4"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Задания</span>
+        </a>
+        <a href="payment.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-400">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Оплата</span>
+        </a>
+      </div>
+    </nav>
+  </body>
+</html>

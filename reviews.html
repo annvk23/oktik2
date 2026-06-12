@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Отзывы — Онлайн-школа</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="bg-[#f2f2f5]">
+    <div class="mx-auto max-w-[1120px] px-4 pt-6 pb-28 sm:px-6 lg:pb-6">
+
+      <!-- ШАПКА -->
+      <header class="flex items-center justify-between">
+        <a href="dashboard.html" class="text-2xl font-bold tracking-tight text-neutral-900">OKTIQ</a>
+        <nav class="hidden items-center gap-1 rounded-full bg-neutral-100 p-1.5 text-sm ring-1 ring-black/5 lg:flex">
+          <a href="dashboard.html" class="flex items-center gap-2 rounded-full px-4 py-2 text-neutral-600 hover:bg-white/70"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5"/><path d="M6 9.5V20h12V9.5"/></svg> Главная</a>
+          <a href="schedule.html" class="flex items-center gap-2 rounded-full px-4 py-2 text-neutral-600 hover:bg-white/70"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg> Расписание</a>
+          <a href="tutors.html" class="flex items-center gap-2 rounded-full px-4 py-2 text-neutral-600 hover:bg-white/70"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><path d="M16 6a3 3 0 0 1 0 6M21 19a5 5 0 0 0-4-4.9"/></svg> Репетиторы</a>
+          <a href="homework.html" class="flex items-center gap-2 rounded-full px-4 py-2 text-neutral-600 hover:bg-white/70"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5h6a1 1 0 0 1 1 1V6a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-.5a1 1 0 0 1 1-1z"/><path d="M8 5.5H6.2A1.7 1.7 0 0 0 4.5 7.2v11.6A1.7 1.7 0 0 0 6.2 20.5h11.6a1.7 1.7 0 0 0 1.7-1.7V7.2a1.7 1.7 0 0 0-1.7-1.7H16"/><path d="m8.5 13 2 2 4-4"/></svg> Домашние задания</a>
+          <a href="payment.html" class="flex items-center gap-2 rounded-full px-4 py-2 text-neutral-600 hover:bg-white/70"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg> Оплата</a>
+        </nav>
+        <div class="flex items-center gap-3 rounded-full bg-white p-1.5 pl-3 shadow-sm">
+          <button class="flex h-8 w-8 items-center justify-center text-neutral-500 hover:text-neutral-900"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 7 2 7H4s2-2 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+          <a href="profile.html" class="flex items-center gap-2">
+            <div class="h-9 w-9 rounded-full bg-neutral-200"></div>
+            <span class="pr-2 text-sm font-medium text-neutral-700">Данил &#9662;</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- ЗАГОЛОВОК + ВКЛАДКИ -->
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="text-4xl font-medium text-neutral-900">Отзывы</h1>
+          <p class="mt-2 text-base text-neutral-400">Ваши отзывы о занятиях и отзывы сообщества</p>
+        </div>
+        <div class="flex items-center gap-1 rounded-full bg-white p-1 text-sm shadow-sm">
+          <button onclick="setRevTab('mine', this)" class="rev-tab rounded-full bg-neutral-100 px-4 py-2 font-medium text-neutral-900">Мои отзывы <span class="ml-1 rounded-full bg-neutral-200 px-2 text-xs">1</span></button>
+          <button onclick="setRevTab('pending', this)" class="rev-tab rounded-full px-4 py-2 text-neutral-600 hover:bg-neutral-100">Ожидают ответа <span class="ml-1 rounded-full bg-neutral-100 px-2 text-xs">3</span></button>
+          <button onclick="setRevTab('all', this)" class="rev-tab rounded-full px-4 py-2 text-neutral-600 hover:bg-neutral-100">Все отзывы <span class="ml-1 rounded-full bg-neutral-100 px-2 text-xs">4</span></button>
+        </div>
+      </div>
+
+      <!-- КОНТЕНТ -->
+      <div id="revContent" class="mt-6 rounded-3xl bg-white p-6 shadow-sm"></div>
+    </div>
+
+    <!-- МОДАЛКА "ОСТАВИТЬ ОТЗЫВ" -->
+    <div id="reviewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 p-4">
+      <div class="w-full max-w-[560px] rounded-3xl bg-white p-6 shadow-xl">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-medium text-neutral-900">Оставить отзыв</h2>
+          <button onclick="closeReview()" class="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-100 text-neutral-500 hover:bg-neutral-200">&#10005;</button>
+        </div>
+
+        <!-- Карточка репетитора -->
+        <div class="mt-5 flex items-center gap-3 rounded-2xl border border-neutral-200 p-3">
+          <div class="h-12 w-12 shrink-0 rounded-xl bg-neutral-200"></div>
+          <div>
+            <p id="rv-name" class="font-medium text-neutral-900">Ольга Сергеевна Иванова</p>
+            <p class="text-xs text-neutral-500">&#9733; <span id="rv-rating">4.9</span> <span class="text-neutral-400">(127 отзывов)</span> &#183; <span id="rv-topic">Производные сложных функций</span></p>
+          </div>
+        </div>
+
+        <!-- Оценки -->
+        <div class="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div>
+            <p class="text-sm font-medium text-neutral-900">Общая оценка</p>
+            <div id="stars-overall" class="mt-2 flex gap-1 text-3xl text-neutral-300"></div>
+          </div>
+          <div>
+            <p class="text-sm font-medium text-neutral-900">Оценка по категориям</p>
+            <div class="mt-2 space-y-1">
+              <div class="flex items-center justify-between"><span class="text-sm text-neutral-600">Объяснение материала</span><div id="stars-explain" class="flex gap-0.5 text-lg text-neutral-300"></div></div>
+              <div class="flex items-center justify-between"><span class="text-sm text-neutral-600">Пунктуальность</span><div id="stars-punct" class="flex gap-0.5 text-lg text-neutral-300"></div></div>
+              <div class="flex items-center justify-between"><span class="text-sm text-neutral-600">Подготовка к уроку</span><div id="stars-prep" class="flex gap-0.5 text-lg text-neutral-300"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Текст -->
+        <p class="mt-5 text-sm font-medium text-neutral-900">Ваш отзыв</p>
+        <textarea id="rv-text" rows="3" placeholder="Расскажите о ваших впечатлениях"
+          class="mt-2 w-full resize-none rounded-2xl bg-neutral-100 p-4 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none"></textarea>
+
+        <button onclick="publishReview()" class="mt-5 w-full rounded-full bg-gradient-to-r from-lime-200 to-lime-400 py-4 text-sm font-medium text-neutral-900 hover:from-lime-300 hover:to-lime-500">Опубликовать</button>
+      </div>
+    </div>
+
+    <script>
+      // === Репетиторы (те же, что на странице репетиторов) ===
+      const TUTORS = [
+        { name: "Ольга Сергеевна Иванова", rating: 4.9, reviews: 127 },
+        { name: "Данил Дмитриевич Колбасенко", rating: 4.9, reviews: 156 },
+        { name: "Джон Смит", rating: 4.8, reviews: 89 },
+      ];
+
+      const DAY_MS = 24 * 60 * 60 * 1000; // 24 часа в миллисекундах
+
+      // === Мои отзывы. createdAt — точное время публикации.
+      // У исходного отзыва время "давно" (2 дня назад) → удалить нельзя.
+      let myReviews = [
+        {
+          subject: "Математика", topic: "Производные сложных функций", teacher: "Иванова М.А",
+          date: "20 нояб. 2026", overall: 5, explain: 5, punct: 5, prep: 5,
+          text: "Отличное объяснение! Наконец-то разобрался с производными сложных функций. Ольга Сергеевна очень терпеливо и доступно объясняет материал.",
+          answer: "Спасибо, Александр! Рада, что тема стала понятной. На следующем уроке разберём интегралы.",
+          createdAt: Date.now() - 2 * DAY_MS
+        }
+      ];
+
+      // === Уроки, ожидающие отзыва ===
+      let pending = [
+        { subject: "Математика", topic: "Производные сложных функций", teacher: "Иванова М.А", date: "20 нояб. 2026", ago: "1 день назад", tutorIdx: 0 },
+        { subject: "Информатика", topic: "Основы алгоритмов", teacher: "Колбасенко Д.Д", date: "19 нояб. 2026", ago: "2 дня назад", tutorIdx: 1 },
+        { subject: "Математика", topic: "Интегралы", teacher: "Иванова М.А", date: "18 нояб. 2026", ago: "3 дня назад", tutorIdx: 0 },
+      ];
+
+      // Отзывы сообщества (для вкладки "Все отзывы")
+      const COMMUNITY = [
+        { subject: "Информатика", topic: "Python с нуля", teacher: "Колбасенко Д.Д", date: "15 нояб. 2026", overall: 5, explain: 5, punct: 4, prep: 5, text: "Очень понятно объясняет программирование. За месяц написал первого бота!", answer: "" },
+      ];
+
+      let activeRevTab = "mine";
+
+      function starsLine(n) {
+        let s = "";
+        for (let i = 1; i <= 5; i++) {
+          s += (i <= n) ? '<span class="text-amber-400">&#9733;</span>' : '<span>&#9734;</span>';
+        }
+        return s;
+      }
+
+      // Можно ли ещё удалить (прошло меньше 24 часов с публикации)
+      function canDeleteReview(r) {
+        if (!r.createdAt) return false;
+        return (Date.now() - r.createdAt) < DAY_MS;
+      }
+
+      // Карточка отзыва. canDelete=true → разрешаем удаление (вкладка "Мои отзывы")
+      function reviewCard(r, i, canDelete) {
+        // Кнопка удаления — только в "Моих" И если не прошло 24 часа
+        let deleteBlock = "";
+        if (canDelete) {
+          if (canDeleteReview(r)) {
+            deleteBlock = '<button onclick="deleteReview(' + i + ')" class="mt-4 w-full rounded-full border border-neutral-200 py-2 text-sm text-neutral-500 hover:bg-red-50 hover:text-red-500">Удалить отзыв</button>';
+          } else {
+            deleteBlock = '<p class="mt-4 text-center text-xs text-neutral-400">Отзыв можно удалить только в течение 24 часов после публикации</p>';
+          }
+        }
+        return '<div class="rounded-3xl border border-neutral-200 p-5">' +
+                 '<div class="flex items-center gap-3">' +
+                   '<div class="h-12 w-12 shrink-0 rounded-xl bg-neutral-200"></div>' +
+                   '<div class="flex items-center gap-2">' +
+                     '<p class="font-medium text-neutral-900">' + r.subject + '</p>' +
+                     '<span class="rounded-full bg-neutral-100 px-3 py-1 text-xs text-neutral-600">' + r.topic + '</span>' +
+                   '</div>' +
+                 '</div>' +
+                 '<p class="mt-2 text-sm text-amber-400">' + starsLine(r.overall) + ' <span class="text-neutral-400">&#183; ' + r.teacher + ' &#183; ' + r.date + '</span></p>' +
+                 '<p class="mt-3 text-sm leading-relaxed text-neutral-700">' + r.text + '</p>' +
+                 '<p class="mt-3 text-xs text-neutral-400">Объяснение: ' + r.explain + '/5 &#183; Пунктуальность: ' + r.punct + '/5 &#183; Подготовка: ' + r.prep + '/5</p>' +
+                 (r.answer ? (
+                   '<div class="mt-4 flex gap-3 border-t border-neutral-100 pt-4">' +
+                     '<div class="h-9 w-9 shrink-0 rounded-full bg-neutral-200"></div>' +
+                     '<div><p class="text-xs font-medium text-neutral-900">Ответ преподавателя:</p>' +
+                     '<p class="mt-1 text-sm text-neutral-600">' + r.answer + '</p></div>' +
+                   '</div>'
+                 ) : "") +
+                 deleteBlock +
+               '</div>';
+      }
+
+      // Карточка "ожидает отзыва"
+      function pendingCard(p, i) {
+        return '<div class="rounded-3xl border border-neutral-200 p-5">' +
+                 '<div class="flex items-center gap-3">' +
+                   '<div class="h-12 w-12 shrink-0 rounded-xl bg-neutral-200"></div>' +
+                   '<div>' +
+                     '<div class="flex items-center gap-2"><p class="font-medium text-neutral-900">' + p.subject + '</p>' +
+                       '<span class="rounded-full bg-neutral-100 px-3 py-1 text-xs text-neutral-600">' + p.topic + '</span></div>' +
+                     '<p class="mt-1 text-xs text-neutral-400">&#128337; ' + p.ago + ' &#183; ' + p.teacher + ' &#183; ' + p.date + '</p>' +
+                   '</div>' +
+                 '</div>' +
+                 '<button onclick="openReview(' + i + ')" class="mt-4 w-full rounded-full bg-neutral-100 py-3 text-sm font-medium text-neutral-900 hover:bg-neutral-200">Оставить отзыв</button>' +
+               '</div>';
+      }
+
+      function renderRevContent() {
+        const box = document.getElementById("revContent");
+        if (activeRevTab === "mine") {
+          if (myReviews.length === 0) { box.innerHTML = '<p class="py-10 text-center text-sm text-neutral-400">Вы ещё не оставляли отзывов</p>'; return; }
+          box.innerHTML = '<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">' +
+            myReviews.map(function (r, i) { return reviewCard(r, i, true); }).join("") + '</div>';
+        } else if (activeRevTab === "pending") {
+          if (pending.length === 0) { box.innerHTML = '<p class="py-10 text-center text-sm text-neutral-400">Нет уроков, ожидающих отзыва</p>'; return; }
+          box.innerHTML = '<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">' +
+            pending.map(function (p, i) { return pendingCard(p, i); }).join("") + '</div>';
+        } else {
+          const all = myReviews.concat(COMMUNITY);
+          box.innerHTML = '<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">' +
+            all.map(function (r, i) { return reviewCard(r, i, false); }).join("") + '</div>';
+        }
+      }
+
+      function setRevTab(tab, btn) {
+        activeRevTab = tab;
+        document.querySelectorAll(".rev-tab").forEach(function (b) {
+          b.classList.remove("bg-neutral-100", "font-medium", "text-neutral-900");
+          b.classList.add("text-neutral-600");
+        });
+        btn.classList.add("bg-neutral-100", "font-medium", "text-neutral-900");
+        btn.classList.remove("text-neutral-600");
+        renderRevContent();
+      }
+
+      // === УДАЛЕНИЕ ОТЗЫВА (только в течение 24 часов) ===
+      function deleteReview(i) {
+        const r = myReviews[i];
+        if (!canDeleteReview(r)) {
+          alert("Этот отзыв уже нельзя удалить — прошло больше 24 часов с публикации.");
+          renderRevContent();
+          return;
+        }
+        if (!confirm("Удалить этот отзыв?")) return;
+        myReviews.splice(i, 1);
+        document.querySelectorAll(".rev-tab")[0].querySelector("span").textContent = myReviews.length;
+        document.querySelectorAll(".rev-tab")[2].querySelector("span").textContent = myReviews.length + COMMUNITY.length;
+        renderRevContent();
+      }
+
+      // === МОДАЛКА ОТЗЫВА со звёздами ===
+      const reviewModal = document.getElementById("reviewModal");
+      let curPending = 0;
+      let rating = { overall: 0, explain: 0, punct: 0, prep: 0 };
+
+      function buildStars(containerId, key) {
+        const box = document.getElementById(containerId);
+        box.innerHTML = "";
+        for (let i = 1; i <= 5; i++) {
+          const star = document.createElement("button");
+          star.textContent = "\u2605";
+          star.className = "transition";
+          star.style.color = i <= rating[key] ? "#fbbf24" : "#d4d4d4";
+          star.onclick = function () {
+            rating[key] = i;
+            paintStars(containerId, key);
+          };
+          box.appendChild(star);
+        }
+      }
+      function paintStars(containerId, key) {
+        const stars = document.getElementById(containerId).children;
+        for (let i = 0; i < stars.length; i++) {
+          stars[i].style.color = (i < rating[key]) ? "#fbbf24" : "#d4d4d4";
+        }
+      }
+
+      function openReview(i) {
+        curPending = i;
+        const p = pending[i];
+        const t = TUTORS[p.tutorIdx] || TUTORS[0];
+        document.getElementById("rv-name").textContent = t.name;
+        document.getElementById("rv-rating").textContent = t.rating;
+        document.getElementById("rv-topic").textContent = p.topic;
+        document.getElementById("rv-text").value = "";
+        rating = { overall: 0, explain: 0, punct: 0, prep: 0 };
+        buildStars("stars-overall", "overall");
+        buildStars("stars-explain", "explain");
+        buildStars("stars-punct", "punct");
+        buildStars("stars-prep", "prep");
+        reviewModal.classList.remove("hidden");
+        reviewModal.classList.add("flex");
+      }
+      function closeReview() { reviewModal.classList.add("hidden"); reviewModal.classList.remove("flex"); }
+      reviewModal.addEventListener("click", function (e) { if (e.target === reviewModal) closeReview(); });
+
+      function publishReview() {
+        if (rating.overall === 0) { alert("Поставьте общую оценку (звёзды)"); return; }
+        const text = document.getElementById("rv-text").value.trim();
+        if (text === "") { alert("Напишите текст отзыва"); return; }
+
+        const p = pending[curPending];
+        const now = new Date();
+        const MONTHS = ["янв.","февр.","марта","апр.","мая","июня","июля","авг.","сент.","окт.","нояб.","дек."];
+        const dateStr = now.getDate() + " " + MONTHS[now.getMonth()] + " " + now.getFullYear() +
+                        ", " + String(now.getHours()).padStart(2,"0") + ":" + String(now.getMinutes()).padStart(2,"0");
+
+        myReviews.unshift({
+          subject: p.subject, topic: p.topic, teacher: p.teacher, date: dateStr,
+          overall: rating.overall, explain: rating.explain || rating.overall,
+          punct: rating.punct || rating.overall, prep: rating.prep || rating.overall,
+          text: text, answer: "", createdAt: Date.now()
+        });
+        pending.splice(curPending, 1);
+
+        closeReview();
+        document.querySelectorAll(".rev-tab")[0].querySelector("span").textContent = myReviews.length;
+        document.querySelectorAll(".rev-tab")[1].querySelector("span").textContent = pending.length;
+        document.querySelectorAll(".rev-tab")[2].querySelector("span").textContent = myReviews.length + COMMUNITY.length;
+        setRevTab("mine", document.querySelectorAll(".rev-tab")[0]);
+      }
+
+      // === СТАРТ ===
+      renderRevContent();
+    </script>
+      <!-- НИЖНЯЯ НАВИГАЦИЯ (мобильная, видна до lg) -->
+    <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white/95 backdrop-blur lg:hidden">
+      <div class="mx-auto flex max-w-[480px] items-stretch justify-around px-1 py-1.5">
+        <a href="dashboard.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-400">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5"/><path d="M6 9.5V20h12V9.5"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Главная</span>
+        </a>
+        <a href="schedule.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-400">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Расписание</span>
+        </a>
+        <a href="tutors.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-400">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><path d="M16 6a3 3 0 0 1 0 6M21 19a5 5 0 0 0-4-4.9"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Репетиторы</span>
+        </a>
+        <a href="homework.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-400">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5h6a1 1 0 0 1 1 1V6a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-.5a1 1 0 0 1 1-1z"/><path d="M8 5.5H6.2A1.7 1.7 0 0 0 4.5 7.2v11.6A1.7 1.7 0 0 0 6.2 20.5h11.6a1.7 1.7 0 0 0 1.7-1.7V7.2a1.7 1.7 0 0 0-1.7-1.7H16"/><path d="m8.5 13 2 2 4-4"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Задания</span>
+        </a>
+        <a href="payment.html" class="flex flex-1 flex-col items-center gap-0.5 py-1.5 text-neutral-400">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/></svg>
+          <span class="whitespace-nowrap text-[10px] font-medium">Оплата</span>
+        </a>
+      </div>
+    </nav>
+  </body>
+</html>
